@@ -11,7 +11,7 @@ Screens:
     Properties:
       LoadingSpinnerColor: =RGBA(1, 113, 134, 1)
       OnVisible: |-
-        =UpdateContext({CurrentItem: Blank(), conceptChosen: false, itemSelected: false, editMode: false, newMode: false, deleteMode: false, selectedSource: "Concept", arCacheReady: false, arCacheError: false, arQuery: "", arGeneration: Coalesce(arGeneration, 0) + 1, arCursor: 0, arHasMore: false, arPending: false, arBusy: false, arError: false, CurrentArchiveItem: LookUp([@Archive], ID = 0)}); ClearCollect(colArResults, FirstN(Table({ID: 0, Title: "", Notes: "", Source: "Concept"}), 0)); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))
+        =UpdateContext({CurrentItem: Blank(), conceptChosen: false, itemSelected: false, editMode: false, newMode: false, deleteMode: false, selectedSource: "Concept", arCacheReady: false, arCacheError: false, CurrentArchiveItem: Blank()}); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))
     Children:
       - flclScreenContainer1:
           Control: GroupContainer@1.5.0
@@ -32,7 +32,7 @@ Screens:
                 Properties:
                   DropShadow: =DropShadow.None
                   Fill: =RGBA(2, 45, 77, 1)
-                  Height: =If(App.Width < 800, 164, 72)
+                  Height: =If(App.Width < 800, 139, 61)
                   LayoutAlignItems: =LayoutAlignItems.Center
                   LayoutDirection: =If(App.Width < 800, LayoutDirection.Vertical, LayoutDirection.Horizontal)
                   LayoutGap: =8
@@ -61,7 +61,7 @@ Screens:
                             Control: Classic/Icon@2.5.0
                             Properties:
                               Color: =RGBA(255, 255, 255, 1)
-                              Height: =32
+                              Height: =27
                               Icon: =Icon.Journal
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
@@ -69,7 +69,7 @@ Screens:
                               PaddingLeft: =6
                               PaddingRight: =6
                               PaddingTop: =6
-                              Width: =32
+                              Width: =27
                         - flclTableNameLabel1:
                             Control: Label@2.5.1
                             Properties:
@@ -84,7 +84,7 @@ Screens:
                               PaddingLeft: =0
                               PaddingRight: =0
                               PaddingTop: =0
-                              Size: =If(App.Width < 800, 16.8, 20.8)
+                              Size: =If(App.Width < 800, 10.28, 13.68)
                               Text: ="Concept Library"
                   - flclSearchContainer1:
                       Control: GroupContainer@1.5.0
@@ -121,7 +121,7 @@ Screens:
                         - flclSearchInput1:
                             Control: Classic/TextInput@2.3.2
                             Properties:
-                              AccessibleLabel: ="Search Concept and Archive titles and notes"
+                              AccessibleLabel: ="Search Concept titles and notes"
                               BorderThickness: =0
                               Color: =RGBA(28, 35, 46, 1)
                               Default: =""
@@ -130,19 +130,13 @@ Screens:
                               FillPortions: =1
                               FocusedBorderThickness: =0
                               Height: =44
-                              HintText: ="Search concepts and archive…"
+                              HintText: ="Search concepts…"
                               HoverBorderColor: =Self.BorderColor
                               HoverColor: =Self.Color
                               HoverFill: =Self.Fill
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
-                              OnChange: |-
-                                =If(Lower(Trim(flclSearchInput1.Text)) <> arQuery,
-                                    UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: Lower(Trim(flclSearchInput1.Text)), arCursor: 0, arHasMore: false, arPending: false, arError: false});
-                                    Clear(colArResults);
-                                    If(arCacheReady && !IsBlank(arQuery),
-                                        Collect(colArResults, ForAll(Filter(colArLibrary, arQuery in Lower(Coalesce(Title, "")) || arQuery in Lower(PlainText(Coalesce(Notes, "")))), {ID: ID, Title: Coalesce(Title, ""), Notes: Coalesce(Notes, ""), Source: "Concept"}));
-                                        If(IsEmpty(colArResults), UpdateContext({arPending: true, arHasMore: true}))))
+                              OnChange: =
                               Size: =11.2
                   - flclNewRecordButtonBarContainer1:
                       Control: GroupContainer@1.5.0
@@ -177,7 +171,7 @@ Screens:
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
                               OnSelect: |-
-                                =ResetForm(flclForm1); UpdateContext({selectedSource: "Concept", newMode: true, editMode: false, deleteMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})
+                                =ResetForm(flclForm1); UpdateContext({selectedSource: "Concept", newMode: true, editMode: false, deleteMode: false}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})
                               PaddingBottom: =10
                               PaddingLeft: =10
                               PaddingRight: =10
@@ -194,7 +188,7 @@ Screens:
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
                               OnSelect: |-
-                                =ResetForm(flclForm1); UpdateContext({selectedSource: "Concept", newMode: true, editMode: false, deleteMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})
+                                =ResetForm(flclForm1); UpdateContext({selectedSource: "Concept", newMode: true, editMode: false, deleteMode: false}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})
                               PaddingBottom: =0
                               PaddingLeft: =0
                               PaddingRight: =0
@@ -228,7 +222,7 @@ Screens:
                         DropShadow: =DropShadow.None
                         Fill: =RGBA(255, 255, 255, 1)
                         FillPortions: =0
-                        Height: =52 + If(selectedSource = "Archive", If(frmArRecord.Visible, frmArRecord.Height, 64), If(flclForm1.Visible, flclForm1.Height, 64)) + flclSelectedRecordHeaderContainer1.Height + If(deleteMode, 140, 0)
+                        Height: =flclconLibDashLibraryHeading.Height + If(selectedSource = "Archive", If(frmArRecord.Visible, frmArRecord.Height, 64), If(flclForm1.Visible, flclForm1.Height, 64)) + flclSelectedRecordHeaderContainer1.Height + If(deleteMode, 140, 0)
                         LayoutAlignItems: =LayoutAlignItems.Stretch
                         LayoutDirection: =LayoutDirection.Vertical
                         LayoutMinHeight: =0
@@ -246,7 +240,7 @@ Screens:
                               DropShadow: =DropShadow.None
                               Fill: =RGBA(108, 180, 39, 1)
                               FillPortions: =0
-                              Height: =52
+                              Height: =44
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =8
@@ -260,7 +254,7 @@ Screens:
                                   Control: Classic/Icon@2.5.0
                                   Properties:
                                     Color: =Color.White
-                                    Height: =32
+                                    Height: =27
                                     Icon: =Icon.Journal
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
@@ -268,23 +262,7 @@ Screens:
                                     PaddingLeft: =6
                                     PaddingRight: =6
                                     PaddingTop: =6
-                                    Width: =32
-                              - flcllblLibDashLibrary:
-                                  Control: Label@2.5.1
-                                  Properties:
-                                    Color: =Color.White
-                                    Font: =Font.'Segoe UI'
-                                    FontWeight: =FontWeight.Semibold
-                                    Height: =36
-                                    LayoutMinHeight: =0
-                                    LayoutMinWidth: =0
-                                    PaddingBottom: =0
-                                    PaddingLeft: =0
-                                    PaddingRight: =0
-                                    PaddingTop: =0
-                                    Size: =17.6
-                                    Text: =If(selectedSource = "Archive", "Archive", "Concept")
-                                    Width: =96
+                                    Width: =27
                               - flcllblLibDashLibrarySource:
                                   Control: Label@2.5.1
                                   Properties:
@@ -299,8 +277,8 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =11.2
-                                    Text: =If(!conceptChosen, "", selectedSource = "Archive", Coalesce(CurrentArchiveItem.Title, ""), Coalesce(CurrentItem.Title, ""))
+                                    Size: =11.96
+                                    Text: =If(conceptChosen, Coalesce(CurrentItem.Title, "Concept"), "Concept")
                                     Tooltip: =CurrentItem.Title
                                     Wrap: =false
                         - flcllblLibDashNoSelection:
@@ -334,13 +312,13 @@ Screens:
                               NumberOfColumns: =If(App.Width < 700, 1, 2)
                               OnFailure: =Notify("Cannot save. Please check if there are errors in the form.", NotificationType.Error)
                               OnSuccess: |-
-                                =UpdateContext({CurrentItem: Self.LastSubmit, selectedSource: "Concept", itemSelected: true, editMode: false, newMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1); ViewForm(flclForm1); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))
+                                =UpdateContext({CurrentItem: Self.LastSubmit, selectedSource: "Concept", itemSelected: true, editMode: false, newMode: false}); Reset(flclSearchInput1); ViewForm(flclForm1); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))
                               SnapToColumns: =false
                               Visible: =And(conceptChosen, selectedSource <> "Archive", !IsBlank(CurrentItem.ID))
                               Width: =/* explicit form bounds */ Max(240, App.Width - If(App.Width < 700, 48, 72))
                             Children:
                               - flclTitle_DataCard1:
-                                  Control: TypedDataCard@1.0.7
+                                  Control: TypedDataCard@1.0.8
                                   Variant: ClassicTextualEdit
                                   IsLocked: true
                                   Properties:
@@ -455,7 +433,7 @@ Screens:
                                           Wrap: =false
                                           Y: =flclDataCardKey1.Y
                               - flclNotes_DataCard1:
-                                  Control: TypedDataCard@1.0.7
+                                  Control: TypedDataCard@1.0.8
                                   Variant: ClassicTextualEdit
                                   IsLocked: true
                                   Properties:
@@ -463,7 +441,7 @@ Screens:
                                     DataField: ="Notes"
                                     Default: =ThisItem.Notes
                                     DisplayName: =DataSourceInfo([@Concept],DataSourceInfo.DisplayName,'Notes')
-                                    Height: =Max(156, flclErrorMessage2.Y + flclErrorMessage2.Height + 12)
+                                    Height: =Max(133, flclErrorMessage2.Y + flclErrorMessage2.Height + 10)
                                     MaxLength: =DataSourceInfo([@Concept], DataSourceInfo.MaxLength, 'Notes')
                                     Required: =false
                                     Update: =flclDataCardValue2.Text
@@ -487,7 +465,7 @@ Screens:
                                           FontWeight: =FontWeight.Semibold
                                           Height: =26
                                           PaddingLeft: =0
-                                          Size: =11.2
+                                          Size: =9.52
                                           Text: =Parent.DisplayName
                                           Width: =Parent.Width - 48
                                           Wrap: =false
@@ -507,7 +485,7 @@ Screens:
                                           DisplayMode: =Parent.DisplayMode
                                           Fill: =RGBA(0, 0, 0, 0)
                                           Font: =Font.'Segoe UI'
-                                          Height: =86
+                                          Height: =73
                                           HoverBorderColor: =RGBA(112, 32, 128, 1)
                                           HoverColor: =RGBA(50, 49, 48, 1)
                                           HoverFill: =RGBA(255, 255, 255, 1)
@@ -518,7 +496,7 @@ Screens:
                                           PressedColor: =RGBA(50, 49, 48, 1)
                                           PressedFill: =RGBA(255, 255, 255, 1)
                                           Reset: =resetConceptInputs
-                                          Size: =11.2
+                                          Size: =9.52
                                           Tooltip: =Parent.DisplayName
                                           Width: =flclNotes_DataCard1.Width - 48
                                           X: =24
@@ -571,7 +549,7 @@ Screens:
                                           Wrap: =false
                                           Y: =flclDataCardKey2.Y
                               - flclAttachments_DataCard1:
-                                  Control: TypedDataCard@1.0.7
+                                  Control: TypedDataCard@1.0.8
                                   Variant: ClassicAttachmentsEdit
                                   IsLocked: true
                                   Properties:
@@ -704,13 +682,13 @@ Screens:
                               NumberOfColumns: =If(App.Width < 700, 1, 2)
                               OnFailure: =Notify("Cannot save. Please check if there are errors in the form.", NotificationType.Error)
                               OnSuccess: |-
-                                =UpdateContext({CurrentArchiveItem: Self.LastSubmit, itemSelected: true, editMode: false, newMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1); ViewForm(frmArRecord)
+                                =UpdateContext({CurrentArchiveItem: Self.LastSubmit, itemSelected: true, editMode: false, newMode: false}); Reset(flclSearchInput1); ViewForm(frmArRecord)
                               SnapToColumns: =false
                               Visible: =And(conceptChosen, selectedSource = "Archive", !IsBlank(CurrentArchiveItem.ID))
                               Width: =/* explicit form bounds */ Max(240, App.Width - If(App.Width < 700, 48, 72))
                             Children:
                               - arflclTitle_DataCard1:
-                                  Control: TypedDataCard@1.0.7
+                                  Control: TypedDataCard@1.0.8
                                   Variant: ClassicTextualEdit
                                   IsLocked: true
                                   Properties:
@@ -825,7 +803,7 @@ Screens:
                                           Wrap: =false
                                           Y: =arflclDataCardKey1.Y
                               - arflclNotes_DataCard1:
-                                  Control: TypedDataCard@1.0.7
+                                  Control: TypedDataCard@1.0.8
                                   Variant: ClassicTextualEdit
                                   IsLocked: true
                                   Properties:
@@ -941,7 +919,7 @@ Screens:
                                           Wrap: =false
                                           Y: =arflclDataCardKey2.Y
                               - arflclAttachments_DataCard1:
-                                  Control: TypedDataCard@1.0.7
+                                  Control: TypedDataCard@1.0.8
                                   Variant: ClassicAttachmentsEdit
                                   IsLocked: true
                                   Properties:
@@ -1096,7 +1074,7 @@ Screens:
                                           Height: =44
                                           Icon: =Icon.Edit
                                           OnSelect: |-
-                                            =UpdateContext({editMode: true}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1); If(selectedSource = "Archive", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))
+                                            =UpdateContext({editMode: true}); Reset(flclSearchInput1); If(selectedSource = "Archive", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))
                                           PaddingBottom: =10
                                           PaddingLeft: =10
                                           PaddingRight: =10
@@ -1112,7 +1090,7 @@ Screens:
                                           Font: =Font.'Segoe UI'
                                           Height: =44
                                           OnSelect: |-
-                                            =UpdateContext({editMode: true}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1); If(selectedSource = "Archive", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))
+                                            =UpdateContext({editMode: true}); Reset(flclSearchInput1); If(selectedSource = "Archive", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
@@ -1200,7 +1178,7 @@ Screens:
                                           Height: =44
                                           Icon: =Icon.Cancel
                                           OnSelect: |-
-                                            =UpdateContext({resetConceptInputs: true}); If(selectedSource = "Archive", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = "Archive", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1)
+                                            =UpdateContext({resetConceptInputs: true}); If(selectedSource = "Archive", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = "Archive", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); Reset(flclSearchInput1)
                                           PaddingBottom: =10
                                           PaddingLeft: =10
                                           PaddingRight: =10
@@ -1216,7 +1194,7 @@ Screens:
                                           Font: =Font.'Segoe UI'
                                           Height: =44
                                           OnSelect: |-
-                                            =UpdateContext({resetConceptInputs: true}); If(selectedSource = "Archive", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = "Archive", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1)
+                                            =UpdateContext({resetConceptInputs: true}); If(selectedSource = "Archive", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = "Archive", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); Reset(flclSearchInput1)
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
@@ -1374,7 +1352,7 @@ Screens:
                               DropShadow: =DropShadow.None
                               Fill: =RGBA(108, 180, 39, 1)
                               FillPortions: =0
-                              Height: =52
+                              Height: =44
                               LayoutAlignItems: =LayoutAlignItems.Center
                               LayoutDirection: =LayoutDirection.Horizontal
                               LayoutGap: =8
@@ -1388,7 +1366,7 @@ Screens:
                                   Control: Classic/Icon@2.5.0
                                   Properties:
                                     Color: =Color.White
-                                    Height: =32
+                                    Height: =27
                                     Icon: =Icon.LogJournal
                                     LayoutMinHeight: =0
                                     LayoutMinWidth: =0
@@ -1396,7 +1374,7 @@ Screens:
                                     PaddingLeft: =6
                                     PaddingRight: =6
                                     PaddingTop: =6
-                                    Width: =32
+                                    Width: =27
                               - flcllblLibDashLog:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1410,9 +1388,9 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =17.6
+                                    Size: =11.96
                                     Text: ="Log"
-                                    Width: =64
+                                    Width: =54
                               - flcllblLibDashLogSource:
                                   Control: Label@2.5.1
                                   Properties:
@@ -1426,7 +1404,7 @@ Screens:
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =11.2
+                                    Size: =9.52
                                     Text: ="Activity · newest first"
                         - flclconLibDashLogBody:
                             Control: GroupContainer@1.5.0
@@ -1434,7 +1412,7 @@ Screens:
                             Properties:
                               DropShadow: =DropShadow.None
                               FillPortions: =0
-                              Height: =flclconLibDashLogCard.Height - 52
+                              Height: =flclconLibDashLogCard.Height - flclconLibDashLogHeading.Height
                               LayoutMinHeight: =0
                               LayoutMinWidth: =0
                               Width: =Parent.Width - Parent.PaddingLeft - Parent.PaddingRight
@@ -1447,10 +1425,9 @@ Screens:
                                     Height: =Parent.Height
                                     Items: |-
                                       =If(newMode || IsBlank(CurrentItem.ID), Blank(), With({logRows: ForAll(Filter([@Log] As entry, CurrentItem.ID in entry.Concept.Id) As row, {Title: row.Title, Notes: row.Notes, Created: row.Created, 'Created By': {DisplayName: row.'Created By'.DisplayName}, EntrySource: "Log", EntryID: row.ID, TeamName: row.Team.Value}), archiveRows: ForAll(Filter([@Archive] As entry, CurrentItem.ID in entry.Concept.Id) As row, {Title: row.Title, Notes: row.Notes, Created: row.Created, 'Created By': {DisplayName: row.'Created By'.DisplayName}, EntrySource: "Archive", EntryID: row.ID, TeamName: row.Team.Value})}, SortByColumns(Filter(Ungroup(Table({Entries: logRows}, {Entries: archiveRows}), Entries), !IsBlank(EntryID)), "Created", SortOrder.Descending)))
-                                    OnSelect: |-
-                                      =If(ThisItem.EntrySource = "Archive" && !Or(editMode, newMode, deleteMode), With({entryID: ThisItem.EntryID}, IfError(With({entry: LookUp([@Archive], ID = entryID)}, If(IsBlank(entry.ID) || !(CurrentItem.ID in entry.Concept.Id), Notify("This archive entry is no longer linked to this concept.", NotificationType.Error), UpdateContext({CurrentArchiveItem: entry, selectedSource: "Archive", itemSelected: true}); ViewForm(frmArRecord))), Notify("Could not open the archive entry.", NotificationType.Error))))
+                                    OnSelect: =
                                     TemplatePadding: =0
-                                    TemplateSize: =114
+                                    TemplateSize: =97
                                     Visible: =And(conceptChosen, !IsBlank(CurrentItem.ID))
                                     Width: =Parent.Width
                                   Children:
@@ -1459,15 +1436,15 @@ Screens:
                                         Properties:
                                           Color: =RGBA(4, 105, 123, 1)
                                           Fill: =RGBA(222, 246, 249, 1)
-                                          Height: =32
+                                          Height: =27
                                           Icon: =Icon.LogJournal
                                           PaddingBottom: =6
                                           PaddingLeft: =6
                                           PaddingRight: =6
                                           PaddingTop: =6
-                                          Width: =32
-                                          X: =12
-                                          Y: =12
+                                          Width: =27
+                                          X: =10
+                                          Y: =10
                                     - flcllblLibDashLogTitle:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1475,65 +1452,65 @@ Screens:
                                           Color: =RGBA(28, 35, 46, 1)
                                           Font: =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
-                                          Height: =22
-                                          OnSelect: =Select(Parent)
+                                          Height: =19
+                                          OnSelect: =
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =12.8
+                                          Size: =10.88
                                           Text: =Coalesce(ThisItem.Title, "Untitled entry")
                                           Width: =Max(0, lblActivityLocationTag.X - Self.X - 8)
-                                          X: =56
-                                          Y: =12
+                                          X: =48
+                                          Y: =10
                                     - flcllblLibDashLogNotes:
                                         Control: Label@2.5.1
                                         Properties:
                                           AutoHeight: =true
                                           Color: =RGBA(28, 35, 46, 1)
                                           Font: =Font.'Segoe UI'
-                                          Height: =32
+                                          Height: =27
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =11.2
+                                          Size: =9.52
                                           Text: =ThisItem.Notes
-                                          Width: =Parent.TemplateWidth - 72
-                                          X: =56
-                                          Y: =flcllblLibDashLogTitle.Y + flcllblLibDashLogTitle.Height + 4
+                                          Width: =Parent.TemplateWidth - 62
+                                          X: =48
+                                          Y: =flcllblLibDashLogTitle.Y + flcllblLibDashLogTitle.Height + 3
                                     - flcllblLibDashLogCreator:
                                         Control: Label@2.5.1
                                         Properties:
                                           AutoHeight: =true
                                           Color: =RGBA(79, 89, 104, 1)
                                           Font: =Font.'Segoe UI'
-                                          Height: =18
+                                          Height: =15
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =10
+                                          Size: =8.5
                                           Text: |-
                                             =With({author: ThisItem.'Created By'.DisplayName}, If(IsBlank(author), "", "By " & author & " · ") & "Team: " & Coalesce(ThisItem.TeamName, "—"))
-                                          Width: =Parent.TemplateWidth - 72
-                                          X: =56
-                                          Y: =flcllblLibDashLogNotes.Y + flcllblLibDashLogNotes.Height + 6
+                                          Width: =Parent.TemplateWidth - 62
+                                          X: =48
+                                          Y: =flcllblLibDashLogNotes.Y + flcllblLibDashLogNotes.Height + 5
                                     - flcllblLibDashLogDate:
                                         Control: Label@2.5.1
                                         Properties:
                                           AutoHeight: =true
                                           Color: =RGBA(79, 89, 104, 1)
                                           Font: =Font.'Segoe UI'
-                                          Height: =18
+                                          Height: =15
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =10
+                                          Size: =8.5
                                           Text: =Text(ThisItem.Created, "mmm d, yyyy h:mm AM/PM")
-                                          Width: =Parent.TemplateWidth - 72
-                                          X: =56
+                                          Width: =Parent.TemplateWidth - 62
+                                          X: =48
                                           Y: =flcllblLibDashLogCreator.Y + flcllblLibDashLogCreator.Height + 2
                                     - flclrectLibDashLogSeparator:
                                         Control: Rectangle@2.3.0
@@ -1541,7 +1518,7 @@ Screens:
                                           Fill: =RGBA(220, 226, 237, 1)
                                           Height: =1
                                           Width: =Parent.TemplateWidth
-                                          Y: =flcllblLibDashLogDate.Y + flcllblLibDashLogDate.Height + 12
+                                          Y: =flcllblLibDashLogDate.Y + flcllblLibDashLogDate.Height + 10
                                     - lblActivityLocationTag:
                                         Control: Label@2.5.1
                                         Properties:
@@ -1550,15 +1527,15 @@ Screens:
                                           Fill: =If(ThisItem.EntrySource = "Log", RGBA(108, 180, 39, 1), RGBA(200, 200, 200, 1))
                                           Font: =Font.'Segoe UI'
                                           FontWeight: =FontWeight.Semibold
-                                          Height: =22
-                                          OnSelect: =Select(Parent)
+                                          Height: =19
+                                          OnSelect: =
                                           PaddingBottom: =0
                                           PaddingLeft: =0
                                           PaddingRight: =0
                                           PaddingTop: =0
-                                          Size: =9
+                                          Size: =7.65
                                           Text: =If(ThisItem.EntrySource = "Log", "Active", "Archive")
-                                          Width: =68
+                                          Width: =58
                                           X: =Parent.TemplateWidth - Self.Width - 16
                                           Y: =flcllblLibDashLogTitle.Y
                               - flcllblLibDashLogEmpty:
@@ -1566,12 +1543,12 @@ Screens:
                                   Properties:
                                     Color: =RGBA(79, 89, 104, 1)
                                     Font: =Font.'Segoe UI'
-                                    Height: =80
+                                    Height: =68
                                     PaddingBottom: =0
                                     PaddingLeft: =0
                                     PaddingRight: =0
                                     PaddingTop: =0
-                                    Size: =11.2
+                                    Size: =9.52
                                     Text: =If(!conceptChosen, "Select a concept to view its activity.", "No activity is linked to this concept.")
                                     Visible: =Or(!conceptChosen, flclgalLibDashLog.AllItemsCount = 0)
                                     Width: =Parent.Width - 48
@@ -1584,8 +1561,7 @@ Screens:
                   Fill: =RGBA(0, 0, 0, 0)
                   Height: =Max(0, Parent.Height - Self.Y)
                   HoverFill: =RGBA(0, 0, 0, 0)
-                  OnSelect: |-
-                    =UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: ""}); Reset(flclSearchInput1)
+                  OnSelect: =Reset(flclSearchInput1)
                   PressedFill: =RGBA(0, 0, 0, 0)
                   Visible: =flovConceptPopup.Visible
                   Width: =Parent.Width
@@ -1612,20 +1588,18 @@ Screens:
                       Control: Gallery@2.15.0
                       Variant: Vertical
                       Properties:
-                        AccessibleLabel: ="Concept and Archive search results"
-                        Default: =First(Self.Items)
+                        AccessibleLabel: ="Concept search results"
+                        Default: =Blank()
                         DisplayMode: =If(Or(editMode, newMode, deleteMode), DisplayMode.Disabled, DisplayMode.Edit)
                         Height: =Parent.Height - 52
-                        Items: =SortByColumns(colArResults, "Title", SortOrder.Ascending)
+                        Items: |-
+                          =With({q: Trim(flclSearchInput1.Text)}, SortByColumns(Filter(colArLibrary, !IsBlank(q) && (q in Title || q in PlainText(Notes))), "Title", SortOrder.Ascending))
                         OnSelect: |-
-                          =If(!Or(editMode, newMode, deleteMode),
-                              If(ThisItem.Source = "Archive",
-                                  IfError(With({rec: LookUp([@Archive], ID = ThisItem.ID)}, If(IsBlank(rec.ID), Notify("This Archive record is no longer available.", NotificationType.Error), UpdateContext({CurrentItem: Blank(), CurrentArchiveItem: rec, selectedSource: "Archive", itemSelected: true, conceptChosen: true, arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: "", arPending: false, arHasMore: false, arError: false}); ViewForm(frmArRecord); Reset(flclSearchInput1))), Notify("Could not load the Archive record. Please try again.", NotificationType.Error)),
-                                  IfError(With({rec: LookUp([@Concept], ID = ThisItem.ID)}, If(IsBlank(rec.ID), Notify("This Concept record is no longer available.", NotificationType.Error), UpdateContext({CurrentItem: rec, selectedSource: "Concept", itemSelected: true, conceptChosen: true, arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: "", arPending: false, arHasMore: false, arError: false}); ViewForm(flclForm1); Reset(flclSearchInput1))), Notify("Could not load the Concept record. Please try again.", NotificationType.Error))))
-                        TemplateFill: =If(And(ThisItem.Source = selectedSource, ThisItem.ID = If(selectedSource = "Archive", CurrentArchiveItem.ID, CurrentItem.ID)), RGBA(235, 251, 252, 1), Color.White)
+                          =If(!Or(editMode,newMode,deleteMode), IfError(With({rec: LookUp([@Concept], ID = ThisItem.ID)}, If(IsBlank(rec.ID), Notify("This Concept record is no longer available.", NotificationType.Error), UpdateContext({CurrentItem: rec, selectedSource: "Concept", itemSelected: true, conceptChosen: true}); ViewForm(flclForm1); Reset(flclSearchInput1))), Notify("Could not load the Concept record. Please try again.", NotificationType.Error)))
+                        TemplateFill: =If(selectedSource = "Concept" && ThisItem.ID = CurrentItem.ID, RGBA(235,251,252,1), Color.White)
                         TemplatePadding: =0
                         TemplateSize: =76
-                        Visible: =And(arCacheReady, Lower(Trim(flclSearchInput1.Text)) = arQuery)
+                        Visible: =arCacheReady
                         Width: =Parent.Width - 16
                         X: =8
                         Y: =8
@@ -1674,7 +1648,7 @@ Screens:
                               PaddingRight: =0
                               PaddingTop: =0
                               Size: =12
-                              Text: =ThisItem.Title & " · " & ThisItem.Source
+                              Text: =ThisItem.Title & " · Concept"
                               Width: =Parent.TemplateWidth - 116
                               Wrap: =false
                               X: =56
@@ -1707,8 +1681,8 @@ Screens:
                         PaddingRight: =0
                         PaddingTop: =0
                         Size: =11.2
-                        Text: =If(arCacheError, "Concepts could not load. Select Retry.", !arCacheReady, "Loading concepts…", Lower(Trim(flclSearchInput1.Text)) <> arQuery, "Searching…", arError, "Archive search failed. Select Retry.", Or(arBusy, arPending), "Searching Archive…", "No concepts or archive entries match this search.")
-                        Visible: =Or(IsEmpty(colArResults), Lower(Trim(flclSearchInput1.Text)) <> arQuery)
+                        Text: =If(arCacheError, "Concepts could not load. Select Retry.", !arCacheReady, "Loading concepts…", "No matching concepts.")
+                        Visible: =!arCacheReady || IsBlank(lblArSearchStatus.Text)
                         Width: =Parent.Width - 32
                         X: =16
                         Y: =16
@@ -1719,7 +1693,8 @@ Screens:
                         Font: =Font.'Segoe UI'
                         Height: =44
                         Size: =10
-                        Text: =If(Or(IsEmpty(colArResults), Lower(Trim(flclSearchInput1.Text)) <> arQuery), "", CountRows(colArResults) & " results")
+                        Text: |-
+                          =With({q: Trim(flclSearchInput1.Text)}, If(arCacheReady && !IsBlank(q), With({n: CountIf(colArLibrary, q in Title || q in PlainText(Notes))}, If(n > 0, n & If(n = 1, " result", " results"), "")), ""))
                         Width: =Max(40, Parent.Width - 128)
                         X: =16
                         Y: =Parent.Height - 44
@@ -1728,41 +1703,13 @@ Screens:
                       Properties:
                         BorderColor: =RGBA(4, 105, 123, 1)
                         Color: =RGBA(4, 105, 123, 1)
-                        DisplayMode: =If(arBusy, DisplayMode.Disabled, DisplayMode.Edit)
                         Fill: =RGBA(255, 255, 255, 1)
                         Height: =44
                         OnSelect: |-
-                          =If(arCacheError, IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false, arQuery: ""}), UpdateContext({arCacheReady: false, arCacheError: true})), UpdateContext({arPending: true, arError: false}))
+                          =IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))
                         Size: =10
-                        Text: =If(arCacheError || arError, "Retry", "More")
-                        Visible: =Or(arCacheError, And(Lower(Trim(flclSearchInput1.Text)) = arQuery, Or(arError, arHasMore)))
+                        Text: ="Retry"
+                        Visible: =arCacheError
                         Width: =96
                         X: =Parent.Width - 104
                         Y: =Parent.Height - 44
-            - tmrArSearch:
-                Control: Timer@2.1.0
-                Properties:
-                  Duration: =300
-                  Height: =1
-                  OnTimerEnd: |-
-                    =With({query: Lower(Trim(flclSearchInput1.Text))}, If(query <> arQuery,
-                        UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: query, arCursor: 0, arHasMore: false, arPending: false, arError: false});
-                        Clear(colArResults);
-                        If(!IsBlank(query), Collect(colArResults, ForAll(Filter(colArLibrary, query in Lower(Coalesce(Title, "")) || query in Lower(PlainText(Coalesce(Notes, "")))), {ID: ID, Title: Coalesce(Title, ""), Notes: Coalesce(Notes, ""), Source: "Concept"})); If(IsEmpty(colArResults), UpdateContext({arPending: true});
-                            IfError(Collect(colArResults, ForAll(Search([@Archive], query, Title) As entry, {ID: entry.ID, Title: Coalesce(entry.Title, ""), Notes: Coalesce(entry.Notes, ""), Source: "Archive"})); true, false))),
-                        If(arPending && !arBusy && !IsBlank(query),
-                            With({generation: arGeneration, cursor: arCursor},
-                                UpdateContext({arBusy: true, arPending: false});
-                                IfError(
-                                    With({response: 'ConceptLibrary-SearchArchive'.Run(query, cursor)},
-                                        If(generation = arGeneration && query = Lower(Trim(flclSearchInput1.Text)),
-                                            If(response.query = query,
-                                                Collect(colArResults, ForAll(Filter(Table(ParseJSON(response.results)) As match, !(Value(match.Value.ID) in colArResults.ID)) As row, {ID: Value(row.Value.ID), Title: Coalesce(Text(row.Value.Title), ""), Notes: Coalesce(Text(row.Value.Notes), ""), Source: "Archive"}));
-                                                UpdateContext({arCursor: response.nextcursor, arHasMore: response.hasmore && response.nextcursor > cursor, arPending: response.hasmore && response.nextcursor > cursor && IsEmpty(colArResults), arError: response.hasmore && response.nextcursor <= cursor}),
-                                                UpdateContext({arError: true}))); true),
-                                    If(generation = arGeneration && query = Lower(Trim(flclSearchInput1.Text)), UpdateContext({arError: true})); false);
-                                UpdateContext({arBusy: false})))))
-                  Repeat: =true
-                  Start: =And(arCacheReady, !IsBlank(Trim(flclSearchInput1.Text)), !Or(editMode, newMode, deleteMode), Or(Lower(Trim(flclSearchInput1.Text)) <> arQuery, And(arPending, !arBusy)))
-                  Visible: =false
-                  Width: =1

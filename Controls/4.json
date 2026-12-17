@@ -98,7 +98,7 @@
       {
         "Property": "OnVisible",
         "Category": "Behavior",
-        "InvariantScript": "UpdateContext({CurrentItem: Blank(), conceptChosen: false, itemSelected: false, editMode: false, newMode: false, deleteMode: false, selectedSource: \"Concept\", arCacheReady: false, arCacheError: false, arQuery: \"\", arGeneration: Coalesce(arGeneration, 0) + 1, arCursor: 0, arHasMore: false, arPending: false, arBusy: false, arError: false, CurrentArchiveItem: LookUp([@Archive], ID = 0)}); ClearCollect(colArResults, FirstN(Table({ID: 0, Title: \"\", Notes: \"\", Source: \"Concept\"}), 0)); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))",
+        "InvariantScript": "UpdateContext({CurrentItem: Blank(), conceptChosen: false, itemSelected: false, editMode: false, newMode: false, deleteMode: false, selectedSource: \"Concept\", arCacheReady: false, arCacheError: false, CurrentArchiveItem: Blank()}); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))",
         "RuleProviderType": "User"
       }
     ],
@@ -660,8 +660,8 @@
               {
                 "Property": "Height",
                 "Category": "Design",
-                "InvariantScript": "If(App.Width < 800, 164, 72)",
-                "RuleProviderType": "Unknown"
+                "InvariantScript": "If(App.Width < 800, 139, 61)",
+                "RuleProviderType": "User"
               },
               {
                 "Property": "PaddingLeft",
@@ -772,7 +772,14 @@
               "LayoutGridColumnMinWidth",
               "Y",
               "LayoutGap",
-              "Height",
+              {
+                "InvariantPropertyName": "Height",
+                "AutoRuleBindingEnabled": false,
+                "AutoRuleBindingString": "If(App.Width < 800, 164, 72)",
+                "NameMapSourceSchema": "?",
+                "IsLockable": false,
+                "AFDDataSourceName": ""
+              },
               {
                 "InvariantPropertyName": "PaddingLeft",
                 "AutoRuleBindingEnabled": false,
@@ -1511,7 +1518,7 @@
                       {
                         "Property": "OnSelect",
                         "Category": "Behavior",
-                        "InvariantScript": "ResetForm(flclForm1); UpdateContext({selectedSource: \"Concept\", newMode: true, editMode: false, deleteMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})",
+                        "InvariantScript": "ResetForm(flclForm1); UpdateContext({selectedSource: \"Concept\", newMode: true, editMode: false, deleteMode: false}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})",
                         "RuleProviderType": "User"
                       }
                     ],
@@ -1964,7 +1971,7 @@
                       {
                         "Property": "OnSelect",
                         "Category": "Behavior",
-                        "InvariantScript": "ResetForm(flclForm1); UpdateContext({selectedSource: \"Concept\", newMode: true, editMode: false, deleteMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})",
+                        "InvariantScript": "ResetForm(flclForm1); UpdateContext({selectedSource: \"Concept\", newMode: true, editMode: false, deleteMode: false}); Reset(flclSearchInput1); NewForm(flclForm1); UpdateContext({resetConceptInputs: true}); UpdateContext({resetConceptInputs: false})",
                         "RuleProviderType": "User"
                       }
                     ],
@@ -2718,8 +2725,8 @@
                       {
                         "Property": "Size",
                         "Category": "Design",
-                        "InvariantScript": "If(App.Width < 800, 16.8, 20.8)",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "If(App.Width < 800, 10.28, 13.68)",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "Height",
@@ -2842,7 +2849,14 @@
                       "Y",
                       "TabIndex",
                       "FocusedBorderThickness",
-                      "Size",
+                      {
+                        "InvariantPropertyName": "Size",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "If(App.Width < 800, 16.8, 20.8)",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "Height",
                       "PaddingLeft",
                       "Wrap",
@@ -3127,8 +3141,8 @@
                       {
                         "Property": "Height",
                         "Category": "Design",
-                        "InvariantScript": "32",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "27",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "PaddingLeft",
@@ -3145,8 +3159,8 @@
                       {
                         "Property": "Width",
                         "Category": "Design",
-                        "InvariantScript": "32",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "27",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "Visible",
@@ -3226,10 +3240,24 @@
                       "Y",
                       "TabIndex",
                       "FocusedBorderThickness",
-                      "Height",
+                      {
+                        "InvariantPropertyName": "Height",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "32",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "PaddingLeft",
                       "Icon",
-                      "Width",
+                      {
+                        "InvariantPropertyName": "Width",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "32",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "Visible",
                       "HoverFill",
                       "minimumWidth",
@@ -3745,7 +3773,7 @@
                       {
                         "Property": "AccessibleLabel",
                         "Category": "Data",
-                        "InvariantScript": "\"Search Concept and Archive titles and notes\"",
+                        "InvariantScript": "\"Search Concept titles and notes\"",
                         "RuleProviderType": "User"
                       },
                       {
@@ -3757,7 +3785,7 @@
                       {
                         "Property": "HintText",
                         "Category": "Data",
-                        "InvariantScript": "\"Search concepts and archive…\"",
+                        "InvariantScript": "\"Search concepts…\"",
                         "RuleProviderType": "User"
                       },
                       {
@@ -4063,7 +4091,7 @@
                       {
                         "Property": "OnChange",
                         "Category": "Behavior",
-                        "InvariantScript": "If(Lower(Trim(flclSearchInput1.Text)) <> arQuery,\n    UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: Lower(Trim(flclSearchInput1.Text)), arCursor: 0, arHasMore: false, arPending: false, arError: false});\n    Clear(colArResults);\n    If(arCacheReady && !IsBlank(arQuery),\n        Collect(colArResults, ForAll(Filter(colArLibrary, arQuery in Lower(Coalesce(Title, \"\")) || arQuery in Lower(PlainText(Coalesce(Notes, \"\")))), {ID: ID, Title: Coalesce(Title, \"\"), Notes: Coalesce(Notes, \"\"), Source: \"Concept\"}));\n        If(IsEmpty(colArResults), UpdateContext({arPending: true, arHasMore: true}))))",
+                        "InvariantScript": "",
                         "RuleProviderType": "User"
                       },
                       {
@@ -4119,14 +4147,7 @@
                       "PaddingRight",
                       "BorderThickness",
                       "PressedFill",
-                      {
-                        "InvariantPropertyName": "HintText",
-                        "AutoRuleBindingEnabled": false,
-                        "AutoRuleBindingString": "\"Search concepts…\"",
-                        "NameMapSourceSchema": "?",
-                        "IsLockable": false,
-                        "AFDDataSourceName": ""
-                      },
+                      "HintText",
                       "RadiusTopRight",
                       "BorderStyle",
                       "DelayOutput",
@@ -4586,450 +4607,6 @@
           },
           {
             "Type": "ControlInfo",
-            "Name": "tmrArSearch",
-            "HasDynamicProperties": false,
-            "Template": {
-              "Id": "http://microsoft.com/appmagic/timer",
-              "Version": "2.1.0",
-              "LastModifiedTimestamp": "0",
-              "Name": "timer",
-              "FirstParty": true,
-              "IsPremiumPcfControl": false,
-              "IsCustomGroupControlTemplate": false,
-              "CustomGroupControlTemplateName": "",
-              "IsComponentDefinition": false,
-              "OverridableProperties": {}
-            },
-            "Index": 0,
-            "PublishOrderIndex": 11,
-            "VariantName": "",
-            "LayoutName": "",
-            "MetaDataIDKey": "",
-            "PersistMetaDataIDKey": false,
-            "IsFromScreenLayout": false,
-            "StyleName": "defaultTimerStyle",
-            "Parent": "flclScreenContainer1",
-            "IsDataControl": false,
-            "AllowAccessToGlobals": true,
-            "OptimizeForDevices": "Off",
-            "IsGroupControl": false,
-            "IsAutoGenerated": false,
-            "Rules": [
-              {
-                "Property": "Tooltip",
-                "Category": "Data",
-                "InvariantScript": "\"\"",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Text",
-                "Category": "Data",
-                "InvariantScript": "Text(Time(0, 0, Self.Value/1000), \"hh:mm:ss\")",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "ContentLanguage",
-                "Category": "Data",
-                "InvariantScript": "\"\"",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Duration",
-                "Category": "Data",
-                "InvariantScript": "300",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Reset",
-                "Category": "Data",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "AutoPause",
-                "Category": "Data",
-                "InvariantScript": "true",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Start",
-                "Category": "Data",
-                "InvariantScript": "And(arCacheReady, !IsBlank(Trim(flclSearchInput1.Text)), !Or(editMode, newMode, deleteMode), Or(Lower(Trim(flclSearchInput1.Text)) <> arQuery, And(arPending, !arBusy)))",
-                "RuleProviderType": "User"
-              },
-              {
-                "Property": "Repeat",
-                "Category": "Data",
-                "InvariantScript": "true",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "AutoStart",
-                "Category": "Data",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "ZIndex",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "FontWeight",
-                "Category": "Design",
-                "InvariantScript": "FontWeight.Normal",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "X",
-                "Category": "Design",
-                "InvariantScript": "0",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "HoverBorderColor",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.Darker10",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PressedBorderColor",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.Darker40",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Color",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.PrimaryForeground",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "BorderColor",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.Primary",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "DisplayMode",
-                "Category": "Design",
-                "InvariantScript": "DisplayMode.Edit",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Font",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Font",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "maximumWidth",
-                "Category": "Design",
-                "InvariantScript": "1366",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "minimumHeight",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "maximumHeight",
-                "Category": "Design",
-                "InvariantScript": "768",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "VerticalAlign",
-                "Category": "Design",
-                "InvariantScript": "VerticalAlign.Middle",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "DisabledColor",
-                "Category": "Design",
-                "InvariantScript": "RGBA(166, 166, 166, 1)",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Fill",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.Primary",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PaddingRight",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "BorderThickness",
-                "Category": "Design",
-                "InvariantScript": "2",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PressedFill",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.Darker40",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "RadiusTopRight",
-                "Category": "Design",
-                "InvariantScript": "10",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "BorderStyle",
-                "Category": "Design",
-                "InvariantScript": "BorderStyle.Solid",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PaddingBottom",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "DisabledFill",
-                "Category": "Design",
-                "InvariantScript": "RGBA(244, 244, 244, 1)",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PressedColor",
-                "Category": "Design",
-                "InvariantScript": "Self.Color",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "FocusedBorderColor",
-                "Category": "Design",
-                "InvariantScript": "Self.BorderColor",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Underline",
-                "Category": "Design",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Y",
-                "Category": "Design",
-                "InvariantScript": "0",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "TabIndex",
-                "Category": "Design",
-                "InvariantScript": "0",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "FocusedBorderThickness",
-                "Category": "Design",
-                "InvariantScript": "4",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Size",
-                "Category": "Design",
-                "InvariantScript": "13",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Height",
-                "Category": "Design",
-                "InvariantScript": "1",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PaddingLeft",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Strikethrough",
-                "Category": "Design",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Width",
-                "Category": "Design",
-                "InvariantScript": "1",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Italic",
-                "Category": "Design",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Visible",
-                "Category": "Design",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "HoverFill",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.Darker10",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "minimumWidth",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "RadiusBottomRight",
-                "Category": "Design",
-                "InvariantScript": "10",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "PaddingTop",
-                "Category": "Design",
-                "InvariantScript": "5",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "RadiusBottomLeft",
-                "Category": "Design",
-                "InvariantScript": "10",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "DisabledBorderColor",
-                "Category": "Design",
-                "InvariantScript": "RGBA(244, 244, 244, 1)",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "HoverColor",
-                "Category": "Design",
-                "InvariantScript": "App.Theme.Colors.PrimaryForeground",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "Align",
-                "Category": "Design",
-                "InvariantScript": "Align.Center",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "RadiusTopLeft",
-                "Category": "Design",
-                "InvariantScript": "10",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "OnTimerStart",
-                "Category": "Behavior",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              },
-              {
-                "Property": "OnTimerEnd",
-                "Category": "Behavior",
-                "InvariantScript": "With({query: Lower(Trim(flclSearchInput1.Text))}, If(query <> arQuery,\n    UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: query, arCursor: 0, arHasMore: false, arPending: false, arError: false});\n    Clear(colArResults);\n    If(!IsBlank(query), Collect(colArResults, ForAll(Filter(colArLibrary, query in Lower(Coalesce(Title, \"\")) || query in Lower(PlainText(Coalesce(Notes, \"\")))), {ID: ID, Title: Coalesce(Title, \"\"), Notes: Coalesce(Notes, \"\"), Source: \"Concept\"})); If(IsEmpty(colArResults), UpdateContext({arPending: true});\n        IfError(Collect(colArResults, ForAll(Search([@Archive], query, Title) As entry, {ID: entry.ID, Title: Coalesce(entry.Title, \"\"), Notes: Coalesce(entry.Notes, \"\"), Source: \"Archive\"})); true, false))),\n    If(arPending && !arBusy && !IsBlank(query),\n        With({generation: arGeneration, cursor: arCursor},\n            UpdateContext({arBusy: true, arPending: false});\n            IfError(\n                With({response: 'ConceptLibrary-SearchArchive'.Run(query, cursor)},\n                    If(generation = arGeneration && query = Lower(Trim(flclSearchInput1.Text)),\n                        If(response.query = query,\n                            Collect(colArResults, ForAll(Filter(Table(ParseJSON(response.results)) As match, !(Value(match.Value.ID) in colArResults.ID)) As row, {ID: Value(row.Value.ID), Title: Coalesce(Text(row.Value.Title), \"\"), Notes: Coalesce(Text(row.Value.Notes), \"\"), Source: \"Archive\"}));\n                            UpdateContext({arCursor: response.nextcursor, arHasMore: response.hasmore && response.nextcursor > cursor, arPending: response.hasmore && response.nextcursor > cursor && IsEmpty(colArResults), arError: response.hasmore && response.nextcursor <= cursor}),\n                            UpdateContext({arError: true}))); true),\n                If(generation = arGeneration && query = Lower(Trim(flclSearchInput1.Text)), UpdateContext({arError: true})); false);\n            UpdateContext({arBusy: false})))))",
-                "RuleProviderType": "User"
-              },
-              {
-                "Property": "OnSelect",
-                "Category": "Behavior",
-                "InvariantScript": "false",
-                "RuleProviderType": "Unknown"
-              }
-            ],
-            "ControlPropertyState": [
-              {
-                "InvariantPropertyName": "OnTimerEnd",
-                "AutoRuleBindingEnabled": false,
-                "AutoRuleBindingString": "If(arPending && !arBusy && arCacheReady && !IsBlank(arQuery) && Lower(Trim(flclSearchInput1.Text)) = arQuery,\n    With({requestQuery: arQuery, requestGeneration: arGeneration, requestCursor: arCursor},\n        UpdateContext({arBusy: true, arPending: false});\n        IfError(\n            With({response: 'ConceptLibrary-SearchArchive'.Run(requestQuery, requestCursor)},\n                If(And(arGeneration = requestGeneration, arQuery = requestQuery, Lower(Trim(flclSearchInput1.Text)) = requestQuery, response.query = requestQuery),\n                    Collect(colArResults, ForAll(Table(ParseJSON(response.results)), {ID: Value(ThisRecord.Value.ID), Title: Text(ThisRecord.Value.Title), Notes: Text(ThisRecord.Value.Notes), Source: \"Archive\"}));\n                    UpdateContext({arCursor: response.nextcursor, arHasMore: response.hasmore, arError: false, arPending: And(response.hasmore, IsEmpty(colArResults))}));\n                true),\n            If(And(arGeneration = requestGeneration, arQuery = requestQuery, Lower(Trim(flclSearchInput1.Text)) = requestQuery), UpdateContext({arError: true, arPending: false})); false);\n        UpdateContext({arBusy: false})))",
-                "NameMapSourceSchema": "?",
-                "IsLockable": false,
-                "AFDDataSourceName": ""
-              },
-              "ZIndex",
-              "Tooltip",
-              "FontWeight",
-              "Text",
-              "X",
-              "HoverBorderColor",
-              "PressedBorderColor",
-              "Color",
-              "ContentLanguage",
-              "BorderColor",
-              "DisplayMode",
-              "Font",
-              "maximumWidth",
-              "minimumHeight",
-              "maximumHeight",
-              "VerticalAlign",
-              "DisabledColor",
-              "Duration",
-              "Fill",
-              "Reset",
-              "PaddingRight",
-              "AutoPause",
-              "BorderThickness",
-              "PressedFill",
-              "OnTimerStart",
-              "RadiusTopRight",
-              "BorderStyle",
-              "PaddingBottom",
-              "DisabledFill",
-              "PressedColor",
-              "FocusedBorderColor",
-              "Underline",
-              "Y",
-              "TabIndex",
-              "FocusedBorderThickness",
-              "Size",
-              "Height",
-              "PaddingLeft",
-              {
-                "InvariantPropertyName": "Start",
-                "AutoRuleBindingEnabled": false,
-                "AutoRuleBindingString": "And(arPending, !arBusy, arCacheReady, !IsBlank(arQuery), Lower(Trim(flclSearchInput1.Text)) = arQuery, !editMode, !newMode, !deleteMode)",
-                "NameMapSourceSchema": "?",
-                "IsLockable": false,
-                "AFDDataSourceName": ""
-              },
-              "Repeat",
-              "Strikethrough",
-              "AutoStart",
-              "Width",
-              "Italic",
-              "Visible",
-              "HoverFill",
-              "minimumWidth",
-              "OnSelect",
-              "RadiusBottomRight",
-              "PaddingTop",
-              "RadiusBottomLeft",
-              "DisabledBorderColor",
-              "HoverColor",
-              "Align",
-              "RadiusTopLeft"
-            ],
-            "IsLocked": false,
-            "ControlUniqueId": "16",
-            "Children": []
-          },
-          {
-            "Type": "ControlInfo",
             "Name": "flovSearchDismiss",
             "HasDynamicProperties": false,
             "Template": {
@@ -5045,7 +4622,7 @@
               "OverridableProperties": {}
             },
             "Index": 0,
-            "PublishOrderIndex": 12,
+            "PublishOrderIndex": 11,
             "VariantName": "",
             "LayoutName": "",
             "MetaDataIDKey": "",
@@ -5212,8 +4789,8 @@
               {
                 "Property": "OnSelect",
                 "Category": "Behavior",
-                "InvariantScript": "UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1)",
-                "RuleProviderType": "Unknown"
+                "InvariantScript": "Reset(flclSearchInput1)",
+                "RuleProviderType": "User"
               }
             ],
             "ControlPropertyState": [
@@ -5242,14 +4819,7 @@
               "Visible",
               "HoverFill",
               "minimumWidth",
-              {
-                "InvariantPropertyName": "OnSelect",
-                "AutoRuleBindingEnabled": false,
-                "AutoRuleBindingString": "Reset(flclSearchInput1)",
-                "NameMapSourceSchema": "?",
-                "IsLockable": false,
-                "AFDDataSourceName": ""
-              }
+              "OnSelect"
             ],
             "IsLocked": false,
             "ControlUniqueId": "17",
@@ -5272,7 +4842,7 @@
               "OverridableProperties": {}
             },
             "Index": 0,
-            "PublishOrderIndex": 13,
+            "PublishOrderIndex": 12,
             "VariantName": "manualLayoutContainer",
             "LayoutName": "",
             "MetaDataIDKey": "",
@@ -5589,7 +5159,7 @@
                   "OverridableProperties": {}
                 },
                 "Index": 0,
-                "PublishOrderIndex": 14,
+                "PublishOrderIndex": 13,
                 "VariantName": "galleryVertical",
                 "LayoutName": "",
                 "MetaDataIDKey": "",
@@ -5618,13 +5188,13 @@
                   {
                     "Property": "Default",
                     "Category": "Data",
-                    "InvariantScript": "First(Self.Items)",
+                    "InvariantScript": "Blank()",
                     "RuleProviderType": "Unknown"
                   },
                   {
                     "Property": "AccessibleLabel",
                     "Category": "Data",
-                    "InvariantScript": "\"Concept and Archive search results\"",
+                    "InvariantScript": "\"Concept search results\"",
                     "RuleProviderType": "User"
                   },
                   {
@@ -5642,7 +5212,7 @@
                   {
                     "Property": "Items",
                     "Category": "Data",
-                    "InvariantScript": "SortByColumns(colArResults, \"Title\", SortOrder.Ascending)",
+                    "InvariantScript": "With({q: Trim(flclSearchInput1.Text)}, SortByColumns(Filter(colArLibrary, !IsBlank(q) && (q in Title || q in PlainText(Notes))), \"Title\", SortOrder.Ascending))",
                     "RuleProviderType": "Unknown"
                   },
                   {
@@ -5846,7 +5416,7 @@
                   {
                     "Property": "Visible",
                     "Category": "Design",
-                    "InvariantScript": "And(arCacheReady, Lower(Trim(flclSearchInput1.Text)) = arQuery)",
+                    "InvariantScript": "arCacheReady",
                     "RuleProviderType": "User"
                   },
                   {
@@ -5912,14 +5482,7 @@
                   "BorderColor",
                   "DisplayMode",
                   "Selectable",
-                  {
-                    "InvariantPropertyName": "AccessibleLabel",
-                    "AutoRuleBindingEnabled": false,
-                    "AutoRuleBindingString": "\"Concept search results\"",
-                    "NameMapSourceSchema": "?",
-                    "IsLockable": false,
-                    "AFDDataSourceName": ""
-                  },
+                  "AccessibleLabel",
                   "maximumWidth",
                   "TemplateSize",
                   "#CopilotOverlayLabel",
@@ -5990,7 +5553,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 15,
+                    "PublishOrderIndex": 14,
                     "VariantName": "",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -6007,13 +5570,13 @@
                       {
                         "Property": "TemplateFill",
                         "Category": "Design",
-                        "InvariantScript": "If(And(ThisItem.Source = selectedSource, ThisItem.ID = If(selectedSource = \"Archive\", CurrentArchiveItem.ID, CurrentItem.ID)), RGBA(235, 251, 252, 1), Color.White)",
+                        "InvariantScript": "If(selectedSource = \"Concept\" && ThisItem.ID = CurrentItem.ID, RGBA(235,251,252,1), Color.White)",
                         "RuleProviderType": "User"
                       },
                       {
                         "Property": "OnSelect",
                         "Category": "Behavior",
-                        "InvariantScript": "If(!Or(editMode, newMode, deleteMode),\n    If(ThisItem.Source = \"Archive\",\n        IfError(With({rec: LookUp([@Archive], ID = ThisItem.ID)}, If(IsBlank(rec.ID), Notify(\"This Archive record is no longer available.\", NotificationType.Error), UpdateContext({CurrentItem: Blank(), CurrentArchiveItem: rec, selectedSource: \"Archive\", itemSelected: true, conceptChosen: true, arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: \"\", arPending: false, arHasMore: false, arError: false}); ViewForm(frmArRecord); Reset(flclSearchInput1))), Notify(\"Could not load the Archive record. Please try again.\", NotificationType.Error)),\n        IfError(With({rec: LookUp([@Concept], ID = ThisItem.ID)}, If(IsBlank(rec.ID), Notify(\"This Concept record is no longer available.\", NotificationType.Error), UpdateContext({CurrentItem: rec, selectedSource: \"Concept\", itemSelected: true, conceptChosen: true, arGeneration: Coalesce(arGeneration, 0) + 1, arQuery: \"\", arPending: false, arHasMore: false, arError: false}); ViewForm(flclForm1); Reset(flclSearchInput1))), Notify(\"Could not load the Concept record. Please try again.\", NotificationType.Error))))",
+                        "InvariantScript": "If(!Or(editMode,newMode,deleteMode), IfError(With({rec: LookUp([@Concept], ID = ThisItem.ID)}, If(IsBlank(rec.ID), Notify(\"This Concept record is no longer available.\", NotificationType.Error), UpdateContext({CurrentItem: rec, selectedSource: \"Concept\", itemSelected: true, conceptChosen: true}); ViewForm(flclForm1); Reset(flclSearchInput1))), Notify(\"Could not load the Concept record. Please try again.\", NotificationType.Error)))",
                         "RuleProviderType": "User"
                       }
                     ],
@@ -6056,7 +5619,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 16,
+                    "PublishOrderIndex": 15,
                     "VariantName": "",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -6079,8 +5642,8 @@
                       {
                         "Property": "Text",
                         "Category": "Data",
-                        "InvariantScript": "ThisItem.Title & \" · \" & ThisItem.Source",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "ThisItem.Title & \" · Concept\"",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "Role",
@@ -6472,7 +6035,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 17,
+                    "PublishOrderIndex": 16,
                     "VariantName": "",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -6804,7 +6367,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 18,
+                    "PublishOrderIndex": 17,
                     "VariantName": "",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -7143,7 +6706,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 19,
+                    "PublishOrderIndex": 18,
                     "VariantName": "",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -7554,7 +7117,7 @@
                   "OverridableProperties": {}
                 },
                 "Index": 0,
-                "PublishOrderIndex": 20,
+                "PublishOrderIndex": 19,
                 "VariantName": "",
                 "LayoutName": "",
                 "MetaDataIDKey": "",
@@ -7577,7 +7140,7 @@
                   {
                     "Property": "Text",
                     "Category": "Data",
-                    "InvariantScript": "If(arCacheError, \"Concepts could not load. Select Retry.\", !arCacheReady, \"Loading concepts…\", Lower(Trim(flclSearchInput1.Text)) <> arQuery, \"Searching…\", arError, \"Archive search failed. Select Retry.\", Or(arBusy, arPending), \"Searching Archive…\", \"No concepts or archive entries match this search.\")",
+                    "InvariantScript": "If(arCacheError, \"Concepts could not load. Select Retry.\", !arCacheReady, \"Loading concepts…\", \"No matching concepts.\")",
                     "RuleProviderType": "User"
                   },
                   {
@@ -7829,7 +7392,7 @@
                   {
                     "Property": "Visible",
                     "Category": "Design",
-                    "InvariantScript": "Or(IsEmpty(colArResults), Lower(Trim(flclSearchInput1.Text)) <> arQuery)",
+                    "InvariantScript": "!arCacheReady || IsBlank(lblArSearchStatus.Text)",
                     "RuleProviderType": "User"
                   },
                   {
@@ -7970,7 +7533,7 @@
                   "OverridableProperties": {}
                 },
                 "Index": 0,
-                "PublishOrderIndex": 21,
+                "PublishOrderIndex": 20,
                 "VariantName": "",
                 "LayoutName": "",
                 "MetaDataIDKey": "",
@@ -7993,7 +7556,7 @@
                   {
                     "Property": "Text",
                     "Category": "Data",
-                    "InvariantScript": "If(Or(IsEmpty(colArResults), Lower(Trim(flclSearchInput1.Text)) <> arQuery), \"\", CountRows(colArResults) & \" results\")",
+                    "InvariantScript": "With({q: Trim(flclSearchInput1.Text)}, If(arCacheReady && !IsBlank(q), With({n: CountIf(colArLibrary, q in Title || q in PlainText(Notes))}, If(n > 0, n & If(n = 1, \" result\", \" results\"), \"\")), \"\"))",
                     "RuleProviderType": "User"
                   },
                   {
@@ -8379,7 +7942,7 @@
                   "OverridableProperties": {}
                 },
                 "Index": 0,
-                "PublishOrderIndex": 22,
+                "PublishOrderIndex": 21,
                 "VariantName": "",
                 "LayoutName": "",
                 "MetaDataIDKey": "",
@@ -8402,7 +7965,7 @@
                   {
                     "Property": "Text",
                     "Category": "Data",
-                    "InvariantScript": "If(arCacheError || arError, \"Retry\", \"More\")",
+                    "InvariantScript": "\"Retry\"",
                     "RuleProviderType": "User"
                   },
                   {
@@ -8456,8 +8019,8 @@
                   {
                     "Property": "DisplayMode",
                     "Category": "Design",
-                    "InvariantScript": "If(arBusy, DisplayMode.Disabled, DisplayMode.Edit)",
-                    "RuleProviderType": "Unknown"
+                    "InvariantScript": "DisplayMode.Edit",
+                    "RuleProviderType": "User"
                   },
                   {
                     "Property": "Font",
@@ -8618,7 +8181,7 @@
                   {
                     "Property": "Visible",
                     "Category": "Design",
-                    "InvariantScript": "Or(arCacheError, And(Lower(Trim(flclSearchInput1.Text)) = arQuery, Or(arError, arHasMore)))",
+                    "InvariantScript": "arCacheError",
                     "RuleProviderType": "User"
                   },
                   {
@@ -8684,7 +8247,7 @@
                   {
                     "Property": "OnSelect",
                     "Category": "Behavior",
-                    "InvariantScript": "If(arCacheError, IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false, arQuery: \"\"}), UpdateContext({arCacheReady: false, arCacheError: true})), UpdateContext({arPending: true, arError: false}))",
+                    "InvariantScript": "IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))",
                     "RuleProviderType": "User"
                   }
                 ],
@@ -8728,7 +8291,14 @@
                     "IsLockable": false,
                     "AFDDataSourceName": ""
                   },
-                  "DisplayMode",
+                  {
+                    "InvariantPropertyName": "DisplayMode",
+                    "AutoRuleBindingEnabled": false,
+                    "AutoRuleBindingString": "If(arBusy, DisplayMode.Disabled, DisplayMode.Edit)",
+                    "NameMapSourceSchema": "?",
+                    "IsLockable": false,
+                    "AFDDataSourceName": ""
+                  },
                   "Font",
                   "maximumWidth",
                   "minimumHeight",
@@ -8797,7 +8367,7 @@
               "OverridableProperties": {}
             },
             "Index": 0,
-            "PublishOrderIndex": 23,
+            "PublishOrderIndex": 22,
             "VariantName": "horizontalAutoLayoutContainer",
             "LayoutName": "",
             "MetaDataIDKey": "",
@@ -9197,7 +8767,7 @@
                   "OverridableProperties": {}
                 },
                 "Index": 0,
-                "PublishOrderIndex": 24,
+                "PublishOrderIndex": 23,
                 "VariantName": "horizontalAutoLayoutContainer",
                 "LayoutName": "",
                 "MetaDataIDKey": "",
@@ -9376,8 +8946,8 @@
                   {
                     "Property": "Height",
                     "Category": "Design",
-                    "InvariantScript": "52 + If(selectedSource = \"Archive\", If(frmArRecord.Visible, frmArRecord.Height, 64), If(flclForm1.Visible, flclForm1.Height, 64)) + flclSelectedRecordHeaderContainer1.Height + If(deleteMode, 140, 0)",
-                    "RuleProviderType": "Unknown"
+                    "InvariantScript": "flclconLibDashLibraryHeading.Height + If(selectedSource = \"Archive\", If(frmArRecord.Visible, frmArRecord.Height, 64), If(flclForm1.Visible, flclForm1.Height, 64)) + flclSelectedRecordHeaderContainer1.Height + If(deleteMode, 140, 0)",
+                    "RuleProviderType": "User"
                   },
                   {
                     "Property": "PaddingLeft",
@@ -9583,7 +9153,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 25,
+                    "PublishOrderIndex": 24,
                     "VariantName": "horizontalAutoLayoutContainer",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -9762,8 +9332,8 @@
                       {
                         "Property": "Height",
                         "Category": "Design",
-                        "InvariantScript": "52",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "44",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "PaddingLeft",
@@ -9867,7 +9437,14 @@
                       "LayoutGridColumnMinWidth",
                       "Y",
                       "LayoutGap",
-                      "Height",
+                      {
+                        "InvariantPropertyName": "Height",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "52",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "PaddingLeft",
                       "LayoutOverflowX",
                       "LayoutJustifyContent",
@@ -9885,7 +9462,7 @@
                     "Children": [
                       {
                         "Type": "ControlInfo",
-                        "Name": "flcllblLibDashLibrary",
+                        "Name": "flcllblLibDashLibrarySource",
                         "HasDynamicProperties": true,
                         "DynamicProperties": [
                           {
@@ -9893,7 +9470,7 @@
                             "Rule": {
                               "Property": "FillPortions",
                               "Category": "Design",
-                              "InvariantScript": "0",
+                              "InvariantScript": "1",
                               "RuleProviderType": "Unknown"
                             },
                             "ControlPropertyState": "FillPortions"
@@ -9962,7 +9539,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 26,
+                        "PublishOrderIndex": 25,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -9979,13 +9556,13 @@
                           {
                             "Property": "Tooltip",
                             "Category": "Data",
-                            "InvariantScript": "\"\"",
+                            "InvariantScript": "CurrentItem.Title",
                             "RuleProviderType": "Unknown"
                           },
                           {
                             "Property": "Text",
                             "Category": "Data",
-                            "InvariantScript": "If(selectedSource = \"Archive\", \"Archive\", \"Concept\")",
+                            "InvariantScript": "If(conceptChosen, Coalesce(CurrentItem.Title, \"Concept\"), \"Concept\")",
                             "RuleProviderType": "User"
                           },
                           {
@@ -10195,478 +9772,7 @@
                           {
                             "Property": "Size",
                             "Category": "Design",
-                            "InvariantScript": "17.6",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Height",
-                            "Category": "Design",
-                            "InvariantScript": "36",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PaddingLeft",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Wrap",
-                            "Category": "Design",
-                            "InvariantScript": "true",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Strikethrough",
-                            "Category": "Design",
-                            "InvariantScript": "false",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Width",
-                            "Category": "Design",
-                            "InvariantScript": "96",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Italic",
-                            "Category": "Design",
-                            "InvariantScript": "false",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Visible",
-                            "Category": "Design",
-                            "InvariantScript": "true",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "HoverFill",
-                            "Category": "Design",
-                            "InvariantScript": "Self.Fill",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "minimumWidth",
-                            "Category": "Design",
-                            "InvariantScript": "1",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PaddingTop",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "DisabledBorderColor",
-                            "Category": "Design",
-                            "InvariantScript": "RGBA(56, 56, 56, 1)",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "HoverColor",
-                            "Category": "Design",
-                            "InvariantScript": "Self.Color",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Align",
-                            "Category": "Design",
-                            "InvariantScript": "Align.Left",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "OnSelect",
-                            "Category": "Behavior",
-                            "InvariantScript": "false",
-                            "RuleProviderType": "Unknown"
-                          }
-                        ],
-                        "ControlPropertyState": [
-                          "ZIndex",
-                          "Tooltip",
-                          "FontWeight",
-                          {
-                            "InvariantPropertyName": "Text",
-                            "AutoRuleBindingEnabled": false,
-                            "AutoRuleBindingString": "\"Library\"",
-                            "NameMapSourceSchema": "?",
-                            "IsLockable": false,
-                            "AFDDataSourceName": ""
-                          },
-                          "AutoHeight",
-                          "X",
-                          "HoverBorderColor",
-                          "PressedBorderColor",
-                          "Role",
-                          {
-                            "InvariantPropertyName": "Color",
-                            "AutoRuleBindingEnabled": false,
-                            "AutoRuleBindingString": "RGBA(34, 26, 40, 1)",
-                            "NameMapSourceSchema": "?",
-                            "IsLockable": false,
-                            "AFDDataSourceName": ""
-                          },
-                          "ContentLanguage",
-                          "BorderColor",
-                          "DisplayMode",
-                          "Font",
-                          "maximumWidth",
-                          "Overflow",
-                          "LineHeight",
-                          "minimumHeight",
-                          "maximumHeight",
-                          "VerticalAlign",
-                          "DisabledColor",
-                          "Fill",
-                          "PaddingRight",
-                          "BorderThickness",
-                          "PressedFill",
-                          "IsErrorMessage",
-                          "BorderStyle",
-                          "PaddingBottom",
-                          "DisabledFill",
-                          "PressedColor",
-                          "FocusedBorderColor",
-                          "Underline",
-                          "Y",
-                          "TabIndex",
-                          "FocusedBorderThickness",
-                          "Size",
-                          "Height",
-                          "PaddingLeft",
-                          "Wrap",
-                          "Strikethrough",
-                          "Width",
-                          "Italic",
-                          "Visible",
-                          "HoverFill",
-                          "minimumWidth",
-                          "OnSelect",
-                          "Live",
-                          "PaddingTop",
-                          "DisabledBorderColor",
-                          "HoverColor",
-                          "Align"
-                        ],
-                        "IsLocked": false,
-                        "ControlUniqueId": "31",
-                        "Children": []
-                      },
-                      {
-                        "Type": "ControlInfo",
-                        "Name": "flcllblLibDashLibrarySource",
-                        "HasDynamicProperties": true,
-                        "DynamicProperties": [
-                          {
-                            "PropertyName": "FillPortions",
-                            "Rule": {
-                              "Property": "FillPortions",
-                              "Category": "Design",
-                              "InvariantScript": "1",
-                              "RuleProviderType": "Unknown"
-                            },
-                            "ControlPropertyState": "FillPortions"
-                          },
-                          {
-                            "PropertyName": "AlignInContainer",
-                            "Rule": {
-                              "Property": "AlignInContainer",
-                              "Category": "Design",
-                              "InvariantScript": "AlignInContainer.SetByContainer",
-                              "RuleProviderType": "Unknown"
-                            },
-                            "ControlPropertyState": "AlignInContainer"
-                          },
-                          {
-                            "PropertyName": "LayoutMinWidth",
-                            "Rule": {
-                              "Property": "LayoutMinWidth",
-                              "Category": "Design",
-                              "InvariantScript": "0",
-                              "RuleProviderType": "Unknown"
-                            },
-                            "ControlPropertyState": "LayoutMinWidth"
-                          },
-                          {
-                            "PropertyName": "LayoutMinHeight",
-                            "Rule": {
-                              "Property": "LayoutMinHeight",
-                              "Category": "Design",
-                              "InvariantScript": "0",
-                              "RuleProviderType": "Unknown"
-                            },
-                            "ControlPropertyState": "LayoutMinHeight"
-                          },
-                          {
-                            "PropertyName": "LayoutMaxWidth",
-                            "Rule": {
-                              "Property": "LayoutMaxWidth",
-                              "Category": "Design",
-                              "InvariantScript": "0",
-                              "RuleProviderType": "Unknown"
-                            },
-                            "ControlPropertyState": "LayoutMaxWidth"
-                          },
-                          {
-                            "PropertyName": "LayoutMaxHeight",
-                            "Rule": {
-                              "Property": "LayoutMaxHeight",
-                              "Category": "Design",
-                              "InvariantScript": "0",
-                              "RuleProviderType": "Unknown"
-                            },
-                            "ControlPropertyState": "LayoutMaxHeight"
-                          }
-                        ],
-                        "Template": {
-                          "Id": "http://microsoft.com/appmagic/label",
-                          "Version": "2.5.1",
-                          "LastModifiedTimestamp": "0",
-                          "Name": "label",
-                          "FirstParty": true,
-                          "IsPremiumPcfControl": false,
-                          "IsCustomGroupControlTemplate": false,
-                          "CustomGroupControlTemplateName": "",
-                          "IsComponentDefinition": false,
-                          "OverridableProperties": {}
-                        },
-                        "Index": 0,
-                        "PublishOrderIndex": 27,
-                        "VariantName": "",
-                        "LayoutName": "",
-                        "MetaDataIDKey": "",
-                        "PersistMetaDataIDKey": false,
-                        "IsFromScreenLayout": false,
-                        "StyleName": "defaultLabelStyle",
-                        "Parent": "flclconLibDashLibraryHeading",
-                        "IsDataControl": false,
-                        "AllowAccessToGlobals": true,
-                        "OptimizeForDevices": "Off",
-                        "IsGroupControl": false,
-                        "IsAutoGenerated": false,
-                        "Rules": [
-                          {
-                            "Property": "Tooltip",
-                            "Category": "Data",
-                            "InvariantScript": "CurrentItem.Title",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Text",
-                            "Category": "Data",
-                            "InvariantScript": "If(!conceptChosen, \"\", selectedSource = \"Archive\", Coalesce(CurrentArchiveItem.Title, \"\"), Coalesce(CurrentItem.Title, \"\"))",
-                            "RuleProviderType": "User"
-                          },
-                          {
-                            "Property": "Role",
-                            "Category": "Data",
-                            "InvariantScript": "TextRole.Default",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "ContentLanguage",
-                            "Category": "Data",
-                            "InvariantScript": "\"\"",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Live",
-                            "Category": "Data",
-                            "InvariantScript": "Live.Off",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "ZIndex",
-                            "Category": "Design",
-                            "InvariantScript": "3",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "FontWeight",
-                            "Category": "Design",
-                            "InvariantScript": "FontWeight.Semibold",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "AutoHeight",
-                            "Category": "Design",
-                            "InvariantScript": "false",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "X",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "HoverBorderColor",
-                            "Category": "Design",
-                            "InvariantScript": "Self.BorderColor",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PressedBorderColor",
-                            "Category": "Design",
-                            "InvariantScript": "Self.BorderColor",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Color",
-                            "Category": "Design",
-                            "InvariantScript": "Color.White",
-                            "RuleProviderType": "User"
-                          },
-                          {
-                            "Property": "BorderColor",
-                            "Category": "Design",
-                            "InvariantScript": "App.Theme.Colors.Darker40",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "DisplayMode",
-                            "Category": "Design",
-                            "InvariantScript": "DisplayMode.Edit",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Font",
-                            "Category": "Design",
-                            "InvariantScript": "Font.'Segoe UI'",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "maximumWidth",
-                            "Category": "Design",
-                            "InvariantScript": "1366",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Overflow",
-                            "Category": "Design",
-                            "InvariantScript": "Overflow.Hidden",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "LineHeight",
-                            "Category": "Design",
-                            "InvariantScript": "1.2",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "minimumHeight",
-                            "Category": "Design",
-                            "InvariantScript": "1",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "maximumHeight",
-                            "Category": "Design",
-                            "InvariantScript": "7680",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "VerticalAlign",
-                            "Category": "Design",
-                            "InvariantScript": "VerticalAlign.Middle",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "DisabledColor",
-                            "Category": "Design",
-                            "InvariantScript": "RGBA(166, 166, 166, 1)",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Fill",
-                            "Category": "Design",
-                            "InvariantScript": "RGBA(0, 0, 0, 0)",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PaddingRight",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "BorderThickness",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PressedFill",
-                            "Category": "Design",
-                            "InvariantScript": "Self.Fill",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "IsErrorMessage",
-                            "Category": "Design",
-                            "InvariantScript": "false",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "BorderStyle",
-                            "Category": "Design",
-                            "InvariantScript": "BorderStyle.Solid",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PaddingBottom",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "DisabledFill",
-                            "Category": "Design",
-                            "InvariantScript": "RGBA(0, 0, 0, 0)",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "PressedColor",
-                            "Category": "Design",
-                            "InvariantScript": "Self.Color",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "FocusedBorderColor",
-                            "Category": "Design",
-                            "InvariantScript": "Self.BorderColor",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Underline",
-                            "Category": "Design",
-                            "InvariantScript": "false",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Y",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "TabIndex",
-                            "Category": "Design",
-                            "InvariantScript": "-1",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "FocusedBorderThickness",
-                            "Category": "Design",
-                            "InvariantScript": "0",
-                            "RuleProviderType": "Unknown"
-                          },
-                          {
-                            "Property": "Size",
-                            "Category": "Design",
-                            "InvariantScript": "11.2",
+                            "InvariantScript": "11.96",
                             "RuleProviderType": "Unknown"
                           },
                           {
@@ -10804,7 +9910,14 @@
                           "Y",
                           "TabIndex",
                           "FocusedBorderThickness",
-                          "Size",
+                          {
+                            "InvariantPropertyName": "Size",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "Height",
                           "PaddingLeft",
                           "Wrap",
@@ -10904,7 +10017,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 28,
+                        "PublishOrderIndex": 26,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -11089,8 +10202,8 @@
                           {
                             "Property": "Height",
                             "Category": "Design",
-                            "InvariantScript": "32",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "27",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "PaddingLeft",
@@ -11107,8 +10220,8 @@
                           {
                             "Property": "Width",
                             "Category": "Design",
-                            "InvariantScript": "32",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "27",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "Visible",
@@ -11195,10 +10308,24 @@
                           "Y",
                           "TabIndex",
                           "FocusedBorderThickness",
-                          "Height",
+                          {
+                            "InvariantPropertyName": "Height",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "32",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "PaddingLeft",
                           "Icon",
-                          "Width",
+                          {
+                            "InvariantPropertyName": "Width",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "32",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "Visible",
                           "HoverFill",
                           "minimumWidth",
@@ -11293,7 +10420,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 29,
+                    "PublishOrderIndex": 27,
                     "VariantName": "",
                     "LayoutName": "vertical",
                     "MetaDataIDKey": "",
@@ -11466,7 +10593,7 @@
                       {
                         "Property": "OnSuccess",
                         "Category": "Behavior",
-                        "InvariantScript": "UpdateContext({CurrentItem: Self.LastSubmit, selectedSource: \"Concept\", itemSelected: true, editMode: false, newMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); ViewForm(flclForm1); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))",
+                        "InvariantScript": "UpdateContext({CurrentItem: Self.LastSubmit, selectedSource: \"Concept\", itemSelected: true, editMode: false, newMode: false}); Reset(flclSearchInput1); ViewForm(flclForm1); IfError(ClearCollect(colArLibrary, [@Concept]); UpdateContext({arCacheReady: true, arCacheError: false}), UpdateContext({arCacheReady: false, arCacheError: true}))",
                         "RuleProviderType": "User"
                       },
                       {
@@ -11536,7 +10663,7 @@
                         "HasDynamicProperties": false,
                         "Template": {
                           "Id": "http://microsoft.com/appmagic/card",
-                          "Version": "1.0.7",
+                          "Version": "1.0.8",
                           "LastModifiedTimestamp": "0",
                           "Name": "typedDataCard",
                           "FirstParty": true,
@@ -11547,7 +10674,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 30,
+                        "PublishOrderIndex": 28,
                         "VariantName": "textualEditCard",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -11794,7 +10921,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 31,
+                            "PublishOrderIndex": 29,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldRequired.ID%",
@@ -12189,7 +11316,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 32,
+                            "PublishOrderIndex": 30,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldName.ID%",
@@ -12584,7 +11711,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 33,
+                            "PublishOrderIndex": 31,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldValue.ID%",
@@ -13035,7 +12162,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 34,
+                            "PublishOrderIndex": 32,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%ErrorMessage.ID%",
@@ -13421,7 +12548,7 @@
                         "HasDynamicProperties": false,
                         "Template": {
                           "Id": "http://microsoft.com/appmagic/card",
-                          "Version": "1.0.7",
+                          "Version": "1.0.8",
                           "LastModifiedTimestamp": "0",
                           "Name": "typedDataCard",
                           "FirstParty": true,
@@ -13432,7 +12559,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 35,
+                        "PublishOrderIndex": 33,
                         "VariantName": "textualEditCard",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -13587,8 +12714,8 @@
                           {
                             "Property": "Height",
                             "Category": "Design",
-                            "InvariantScript": "Max(156, flclErrorMessage2.Y + flclErrorMessage2.Height + 12)",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "Max(133, flclErrorMessage2.Y + flclErrorMessage2.Height + 10)",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "WidthFit",
@@ -13652,7 +12779,14 @@
                             "AFDDataSourceName": ""
                           },
                           "Y",
-                          "Height",
+                          {
+                            "InvariantPropertyName": "Height",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "Max(156, flclErrorMessage2.Y + flclErrorMessage2.Height + 12)",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "WidthFit",
                           "Width",
                           "Visible",
@@ -13679,7 +12813,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 36,
+                            "PublishOrderIndex": 34,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldRequired.ID%",
@@ -14074,7 +13208,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 37,
+                            "PublishOrderIndex": 35,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldName.ID%",
@@ -14307,8 +13441,8 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "11.2",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "9.52",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
@@ -14431,7 +13565,14 @@
                               "Y",
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Size",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "11.2",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Height",
                               "PaddingLeft",
                               "Wrap",
@@ -14469,7 +13610,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 38,
+                            "PublishOrderIndex": 36,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldValue.ID%",
@@ -14714,14 +13855,14 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "11.2",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "9.52",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "86",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "73",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Clear",
@@ -14877,8 +14018,22 @@
                               "Y",
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Size",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "11.2",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "86",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Clear",
                               "PaddingLeft",
                               "OnChange",
@@ -14920,7 +14075,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 39,
+                            "PublishOrderIndex": 37,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%ErrorMessage.ID%",
@@ -15306,7 +14461,7 @@
                         "HasDynamicProperties": false,
                         "Template": {
                           "Id": "http://microsoft.com/appmagic/card",
-                          "Version": "1.0.7",
+                          "Version": "1.0.8",
                           "LastModifiedTimestamp": "0",
                           "Name": "typedDataCard",
                           "FirstParty": true,
@@ -15317,7 +14472,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 40,
+                        "PublishOrderIndex": 38,
                         "VariantName": "attachmentsEditCard",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -15550,7 +14705,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 41,
+                            "PublishOrderIndex": 39,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldRequired.ID%",
@@ -15945,7 +15100,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 42,
+                            "PublishOrderIndex": 40,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldName.ID%",
@@ -16340,7 +15495,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 43,
+                            "PublishOrderIndex": 41,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldValue.ID%",
@@ -16994,7 +16149,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 44,
+                            "PublishOrderIndex": 42,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%ErrorMessage.ID%",
@@ -17455,7 +16610,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 45,
+                    "PublishOrderIndex": 43,
                     "VariantName": "",
                     "LayoutName": "vertical",
                     "MetaDataIDKey": "",
@@ -17628,8 +16783,8 @@
                       {
                         "Property": "OnSuccess",
                         "Category": "Behavior",
-                        "InvariantScript": "UpdateContext({CurrentArchiveItem: Self.LastSubmit, itemSelected: true, editMode: false, newMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); ViewForm(frmArRecord)",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "UpdateContext({CurrentArchiveItem: Self.LastSubmit, itemSelected: true, editMode: false, newMode: false}); Reset(flclSearchInput1); ViewForm(frmArRecord)",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "OnFailure",
@@ -17639,7 +16794,14 @@
                       }
                     ],
                     "ControlPropertyState": [
-                      "OnSuccess",
+                      {
+                        "InvariantPropertyName": "OnSuccess",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "UpdateContext({CurrentArchiveItem: Self.LastSubmit, itemSelected: true, editMode: false, newMode: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); ViewForm(frmArRecord)",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "Item",
                       "DataSource",
                       "ZIndex",
@@ -17684,7 +16846,7 @@
                         "HasDynamicProperties": false,
                         "Template": {
                           "Id": "http://microsoft.com/appmagic/card",
-                          "Version": "1.0.7",
+                          "Version": "1.0.8",
                           "LastModifiedTimestamp": "0",
                           "Name": "typedDataCard",
                           "FirstParty": true,
@@ -17695,7 +16857,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 46,
+                        "PublishOrderIndex": 44,
                         "VariantName": "textualEditCard",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -17935,7 +17097,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 47,
+                            "PublishOrderIndex": 45,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldRequired.ID%",
@@ -18330,7 +17492,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 48,
+                            "PublishOrderIndex": 46,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldName.ID%",
@@ -18725,7 +17887,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 49,
+                            "PublishOrderIndex": 47,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldValue.ID%",
@@ -19176,7 +18338,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 50,
+                            "PublishOrderIndex": 48,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%ErrorMessage.ID%",
@@ -19562,7 +18724,7 @@
                         "HasDynamicProperties": false,
                         "Template": {
                           "Id": "http://microsoft.com/appmagic/card",
-                          "Version": "1.0.7",
+                          "Version": "1.0.8",
                           "LastModifiedTimestamp": "0",
                           "Name": "typedDataCard",
                           "FirstParty": true,
@@ -19573,7 +18735,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 51,
+                        "PublishOrderIndex": 49,
                         "VariantName": "textualEditCard",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -19806,7 +18968,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 52,
+                            "PublishOrderIndex": 50,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldRequired.ID%",
@@ -20201,7 +19363,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 53,
+                            "PublishOrderIndex": 51,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldName.ID%",
@@ -20596,7 +19758,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 54,
+                            "PublishOrderIndex": 52,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldValue.ID%",
@@ -21047,7 +20209,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 55,
+                            "PublishOrderIndex": 53,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%ErrorMessage.ID%",
@@ -21433,7 +20595,7 @@
                         "HasDynamicProperties": false,
                         "Template": {
                           "Id": "http://microsoft.com/appmagic/card",
-                          "Version": "1.0.7",
+                          "Version": "1.0.8",
                           "LastModifiedTimestamp": "0",
                           "Name": "typedDataCard",
                           "FirstParty": true,
@@ -21444,7 +20606,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 56,
+                        "PublishOrderIndex": 54,
                         "VariantName": "attachmentsEditCard",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -21670,7 +20832,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 57,
+                            "PublishOrderIndex": 55,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldRequired.ID%",
@@ -22065,7 +21227,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 58,
+                            "PublishOrderIndex": 56,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldName.ID%",
@@ -22460,7 +21622,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 59,
+                            "PublishOrderIndex": 57,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%FieldValue.ID%",
@@ -23114,7 +22276,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 60,
+                            "PublishOrderIndex": 58,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "%ErrorMessage.ID%",
@@ -23575,7 +22737,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 61,
+                    "PublishOrderIndex": 59,
                     "VariantName": "manualLayoutContainer",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -23899,7 +23061,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 62,
+                        "PublishOrderIndex": 60,
                         "VariantName": "manualLayoutContainer",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -24216,7 +23378,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 63,
+                            "PublishOrderIndex": 61,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -24548,7 +23710,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 64,
+                            "PublishOrderIndex": 62,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -24959,7 +24121,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 65,
+                        "PublishOrderIndex": 63,
                         "VariantName": "manualLayoutContainer",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -25276,7 +24438,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 66,
+                            "PublishOrderIndex": 64,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -25527,8 +24689,8 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "UpdateContext({resetConceptInputs: true}); If(selectedSource = \"Archive\", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = \"Archive\", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1)",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "UpdateContext({resetConceptInputs: true}); If(selectedSource = \"Archive\", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = \"Archive\", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); Reset(flclSearchInput1)",
+                                "RuleProviderType": "User"
                               }
                             ],
                             "ControlPropertyState": [
@@ -25601,7 +24763,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 67,
+                            "PublishOrderIndex": 65,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -25918,8 +25080,8 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "UpdateContext({resetConceptInputs: true}); If(selectedSource = \"Archive\", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = \"Archive\", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1)",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "UpdateContext({resetConceptInputs: true}); If(selectedSource = \"Archive\", ResetForm(frmArRecord), ResetForm(flclForm1)); UpdateContext({editMode: false, newMode: false}); If(selectedSource = \"Archive\", ViewForm(frmArRecord), ViewForm(flclForm1)); UpdateContext({resetConceptInputs: false}); Reset(flclSearchInput1)",
+                                "RuleProviderType": "User"
                               }
                             ],
                             "ControlPropertyState": [
@@ -26005,7 +25167,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 68,
+                        "PublishOrderIndex": 66,
                         "VariantName": "manualLayoutContainer",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -26322,7 +25484,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 69,
+                            "PublishOrderIndex": 67,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -26573,8 +25735,8 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "UpdateContext({editMode: true}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); If(selectedSource = \"Archive\", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "UpdateContext({editMode: true}); Reset(flclSearchInput1); If(selectedSource = \"Archive\", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))",
+                                "RuleProviderType": "User"
                               }
                             ],
                             "ControlPropertyState": [
@@ -26647,7 +25809,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 70,
+                            "PublishOrderIndex": 68,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -26964,8 +26126,8 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "UpdateContext({editMode: true}); UpdateContext({arGeneration: Coalesce(arGeneration, 0) + 1, arPending: false, arHasMore: false, arError: false, arQuery: \"\"}); Reset(flclSearchInput1); If(selectedSource = \"Archive\", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "UpdateContext({editMode: true}); Reset(flclSearchInput1); If(selectedSource = \"Archive\", EditForm(frmArRecord), UpdateContext({selectedRecord: CurrentItem}); EditForm(flclForm1))",
+                                "RuleProviderType": "User"
                               }
                             ],
                             "ControlPropertyState": [
@@ -27051,7 +26213,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 71,
+                        "PublishOrderIndex": 69,
                         "VariantName": "manualLayoutContainer",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -27368,7 +26530,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 72,
+                            "PublishOrderIndex": 70,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -27686,7 +26848,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 73,
+                            "PublishOrderIndex": 71,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -28083,7 +27245,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 74,
+                        "PublishOrderIndex": 72,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -28549,7 +27711,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 75,
+                    "PublishOrderIndex": 73,
                     "VariantName": "manualLayoutContainer",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -28859,7 +28021,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 76,
+                        "PublishOrderIndex": 74,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -29261,7 +28423,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 77,
+                        "PublishOrderIndex": 75,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -29642,7 +28804,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 78,
+                        "PublishOrderIndex": 76,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -30094,7 +29256,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 79,
+                    "PublishOrderIndex": 77,
                     "VariantName": "",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -30574,7 +29736,7 @@
                   "OverridableProperties": {}
                 },
                 "Index": 0,
-                "PublishOrderIndex": 80,
+                "PublishOrderIndex": 78,
                 "VariantName": "horizontalAutoLayoutContainer",
                 "LayoutName": "",
                 "MetaDataIDKey": "",
@@ -30953,7 +30115,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 81,
+                    "PublishOrderIndex": 79,
                     "VariantName": "horizontalAutoLayoutContainer",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -31132,8 +30294,8 @@
                       {
                         "Property": "Height",
                         "Category": "Design",
-                        "InvariantScript": "52",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "44",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "PaddingLeft",
@@ -31237,7 +30399,14 @@
                       "LayoutGridColumnMinWidth",
                       "Y",
                       "LayoutGap",
-                      "Height",
+                      {
+                        "InvariantPropertyName": "Height",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "52",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "PaddingLeft",
                       "LayoutOverflowX",
                       "LayoutJustifyContent",
@@ -31332,7 +30501,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 82,
+                        "PublishOrderIndex": 80,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -31565,7 +30734,7 @@
                           {
                             "Property": "Size",
                             "Category": "Design",
-                            "InvariantScript": "17.6",
+                            "InvariantScript": "11.96",
                             "RuleProviderType": "Unknown"
                           },
                           {
@@ -31595,8 +30764,8 @@
                           {
                             "Property": "Width",
                             "Category": "Design",
-                            "InvariantScript": "64",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "54",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "Italic",
@@ -31703,12 +30872,26 @@
                           "Y",
                           "TabIndex",
                           "FocusedBorderThickness",
-                          "Size",
+                          {
+                            "InvariantPropertyName": "Size",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "Height",
                           "PaddingLeft",
                           "Wrap",
                           "Strikethrough",
-                          "Width",
+                          {
+                            "InvariantPropertyName": "Width",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "64",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "Italic",
                           "Visible",
                           "HoverFill",
@@ -31803,7 +30986,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 83,
+                        "PublishOrderIndex": 81,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -32036,8 +31219,8 @@
                           {
                             "Property": "Size",
                             "Category": "Design",
-                            "InvariantScript": "11.2",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "9.52",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "Height",
@@ -32167,7 +31350,14 @@
                           "Y",
                           "TabIndex",
                           "FocusedBorderThickness",
-                          "Size",
+                          {
+                            "InvariantPropertyName": "Size",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "11.2",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "Height",
                           "PaddingLeft",
                           "Wrap",
@@ -32267,7 +31457,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 84,
+                        "PublishOrderIndex": 82,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -32452,8 +31642,8 @@
                           {
                             "Property": "Height",
                             "Category": "Design",
-                            "InvariantScript": "32",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "27",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "PaddingLeft",
@@ -32470,8 +31660,8 @@
                           {
                             "Property": "Width",
                             "Category": "Design",
-                            "InvariantScript": "32",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "27",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "Visible",
@@ -32558,10 +31748,24 @@
                           "Y",
                           "TabIndex",
                           "FocusedBorderThickness",
-                          "Height",
+                          {
+                            "InvariantPropertyName": "Height",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "32",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "PaddingLeft",
                           "Icon",
-                          "Width",
+                          {
+                            "InvariantPropertyName": "Width",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "32",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "Visible",
                           "HoverFill",
                           "minimumWidth",
@@ -32656,7 +31860,7 @@
                       "OverridableProperties": {}
                     },
                     "Index": 0,
-                    "PublishOrderIndex": 85,
+                    "PublishOrderIndex": 83,
                     "VariantName": "manualLayoutContainer",
                     "LayoutName": "",
                     "MetaDataIDKey": "",
@@ -32835,8 +32039,8 @@
                       {
                         "Property": "Height",
                         "Category": "Design",
-                        "InvariantScript": "flclconLibDashLogCard.Height - 52",
-                        "RuleProviderType": "Unknown"
+                        "InvariantScript": "flclconLibDashLogCard.Height - flclconLibDashLogHeading.Height",
+                        "RuleProviderType": "User"
                       },
                       {
                         "Property": "PaddingLeft",
@@ -32933,7 +32137,14 @@
                       "LayoutGridColumnMinWidth",
                       "Y",
                       "LayoutGap",
-                      "Height",
+                      {
+                        "InvariantPropertyName": "Height",
+                        "AutoRuleBindingEnabled": false,
+                        "AutoRuleBindingString": "flclconLibDashLogCard.Height - 52",
+                        "NameMapSourceSchema": "?",
+                        "IsLockable": false,
+                        "AFDDataSourceName": ""
+                      },
                       "PaddingLeft",
                       "LayoutOverflowX",
                       "LayoutJustifyContent",
@@ -32966,7 +32177,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 86,
+                        "PublishOrderIndex": 84,
                         "VariantName": "variableTemplateHeightGallery",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -33067,7 +32278,7 @@
                           {
                             "Property": "TemplateSize",
                             "Category": "Design",
-                            "InvariantScript": "114",
+                            "InvariantScript": "97",
                             "RuleProviderType": "User"
                           },
                           {
@@ -33360,7 +32571,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 87,
+                            "PublishOrderIndex": 85,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -33377,7 +32588,7 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "If(ThisItem.EntrySource = \"Archive\" && !Or(editMode, newMode, deleteMode), With({entryID: ThisItem.EntryID}, IfError(With({entry: LookUp([@Archive], ID = entryID)}, If(IsBlank(entry.ID) || !(CurrentItem.ID in entry.Concept.Id), Notify(\"This archive entry is no longer linked to this concept.\", NotificationType.Error), UpdateContext({CurrentArchiveItem: entry, selectedSource: \"Archive\", itemSelected: true}); ViewForm(frmArRecord))), Notify(\"Could not open the archive entry.\", NotificationType.Error))))",
+                                "InvariantScript": "",
                                 "RuleProviderType": "User"
                               }
                             ],
@@ -33412,7 +32623,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 88,
+                            "PublishOrderIndex": 86,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -33453,8 +32664,8 @@
                               {
                                 "Property": "X",
                                 "Category": "Design",
-                                "InvariantScript": "12",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "10",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "HoverBorderColor",
@@ -33579,8 +32790,8 @@
                               {
                                 "Property": "Y",
                                 "Category": "Design",
-                                "InvariantScript": "12",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "10",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "TabIndex",
@@ -33597,8 +32808,8 @@
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "32",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "27",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "PaddingLeft",
@@ -33615,8 +32826,8 @@
                               {
                                 "Property": "Width",
                                 "Category": "Design",
-                                "InvariantScript": "32",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "27",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Visible",
@@ -33670,7 +32881,14 @@
                             "ControlPropertyState": [
                               "ZIndex",
                               "Tooltip",
-                              "X",
+                              {
+                                "InvariantPropertyName": "X",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "12",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "HoverBorderColor",
                               "PressedBorderColor",
                               {
@@ -33707,13 +32925,34 @@
                               "DisabledFill",
                               "PressedColor",
                               "FocusedBorderColor",
-                              "Y",
+                              {
+                                "InvariantPropertyName": "Y",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "12",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "32",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "PaddingLeft",
                               "Icon",
-                              "Width",
+                              {
+                                "InvariantPropertyName": "Width",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "32",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Visible",
                               "HoverFill",
                               "minimumWidth",
@@ -33744,7 +32983,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 89,
+                            "PublishOrderIndex": 87,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -33809,8 +33048,8 @@
                               {
                                 "Property": "X",
                                 "Category": "Design",
-                                "InvariantScript": "56",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "48",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "HoverBorderColor",
@@ -33959,8 +33198,8 @@
                               {
                                 "Property": "Y",
                                 "Category": "Design",
-                                "InvariantScript": "12",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "10",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "TabIndex",
@@ -33977,14 +33216,14 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "12.8",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "10.88",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "22",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "19",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "PaddingLeft",
@@ -34061,7 +33300,7 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "Select(Parent)",
+                                "InvariantScript": "",
                                 "RuleProviderType": "User"
                               }
                             ],
@@ -34078,7 +33317,14 @@
                                 "AFDDataSourceName": ""
                               },
                               "AutoHeight",
-                              "X",
+                              {
+                                "InvariantPropertyName": "X",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "56",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "HoverBorderColor",
                               "PressedBorderColor",
                               "Role",
@@ -34112,11 +33358,32 @@
                               "PressedColor",
                               "FocusedBorderColor",
                               "Underline",
-                              "Y",
+                              {
+                                "InvariantPropertyName": "Y",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "12",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Size",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "12.8",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "22",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "PaddingLeft",
                               "Wrap",
                               "Strikethrough",
@@ -34167,7 +33434,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 90,
+                            "PublishOrderIndex": 88,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -34352,8 +33619,8 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "9",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "7.65",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "FontWeight",
@@ -34430,14 +33697,14 @@
                               {
                                 "Property": "Width",
                                 "Category": "Design",
-                                "InvariantScript": "68",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "58",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "22",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "19",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Visible",
@@ -34484,8 +33751,8 @@
                               {
                                 "Property": "OnSelect",
                                 "Category": "Behavior",
-                                "InvariantScript": "Select(Parent)",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "",
+                                "RuleProviderType": "User"
                               }
                             ],
                             "ControlPropertyState": [
@@ -34531,7 +33798,14 @@
                               "PressedFill",
                               "HoverFill",
                               "Font",
-                              "Size",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "9",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "FontWeight",
                               "Italic",
                               "Underline",
@@ -34544,12 +33818,33 @@
                               "VerticalAlign",
                               "X",
                               "Y",
-                              "Width",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Width",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "68",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "22",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Visible",
                               "DisplayMode",
                               "TabIndex",
-                              "OnSelect",
+                              {
+                                "InvariantPropertyName": "OnSelect",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "Select(Parent)",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "minimumWidth",
                               "minimumHeight",
                               "maximumWidth",
@@ -34576,7 +33871,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 91,
+                            "PublishOrderIndex": 89,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -34641,8 +33936,8 @@
                               {
                                 "Property": "X",
                                 "Category": "Design",
-                                "InvariantScript": "56",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "48",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "HoverBorderColor",
@@ -34791,8 +34086,8 @@
                               {
                                 "Property": "Y",
                                 "Category": "Design",
-                                "InvariantScript": "flcllblLibDashLogTitle.Y + flcllblLibDashLogTitle.Height + 4",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "flcllblLibDashLogTitle.Y + flcllblLibDashLogTitle.Height + 3",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "TabIndex",
@@ -34809,14 +34104,14 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "11.2",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "9.52",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "32",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "27",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "PaddingLeft",
@@ -34839,8 +34134,8 @@
                               {
                                 "Property": "Width",
                                 "Category": "Design",
-                                "InvariantScript": "Parent.TemplateWidth - 72",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "Parent.TemplateWidth - 62",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Italic",
@@ -34903,7 +34198,14 @@
                               "FontWeight",
                               "Text",
                               "AutoHeight",
-                              "X",
+                              {
+                                "InvariantPropertyName": "X",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "56",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "HoverBorderColor",
                               "PressedBorderColor",
                               "Role",
@@ -34937,15 +34239,43 @@
                               "PressedColor",
                               "FocusedBorderColor",
                               "Underline",
-                              "Y",
+                              {
+                                "InvariantPropertyName": "Y",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "flcllblLibDashLogTitle.Y + flcllblLibDashLogTitle.Height + 4",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Size",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "11.2",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "32",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "PaddingLeft",
                               "Wrap",
                               "Strikethrough",
-                              "Width",
+                              {
+                                "InvariantPropertyName": "Width",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "Parent.TemplateWidth - 72",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Italic",
                               "Visible",
                               "HoverFill",
@@ -34978,7 +34308,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 92,
+                            "PublishOrderIndex": 90,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -35043,8 +34373,8 @@
                               {
                                 "Property": "X",
                                 "Category": "Design",
-                                "InvariantScript": "56",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "48",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "HoverBorderColor",
@@ -35193,8 +34523,8 @@
                               {
                                 "Property": "Y",
                                 "Category": "Design",
-                                "InvariantScript": "flcllblLibDashLogNotes.Y + flcllblLibDashLogNotes.Height + 6",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "flcllblLibDashLogNotes.Y + flcllblLibDashLogNotes.Height + 5",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "TabIndex",
@@ -35211,14 +34541,14 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "10",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "8.5",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "18",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "15",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "PaddingLeft",
@@ -35241,8 +34571,8 @@
                               {
                                 "Property": "Width",
                                 "Category": "Design",
-                                "InvariantScript": "Parent.TemplateWidth - 72",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "Parent.TemplateWidth - 62",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Italic",
@@ -35312,7 +34642,14 @@
                                 "AFDDataSourceName": ""
                               },
                               "AutoHeight",
-                              "X",
+                              {
+                                "InvariantPropertyName": "X",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "56",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "HoverBorderColor",
                               "PressedBorderColor",
                               "Role",
@@ -35346,15 +34683,43 @@
                               "PressedColor",
                               "FocusedBorderColor",
                               "Underline",
-                              "Y",
+                              {
+                                "InvariantPropertyName": "Y",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "flcllblLibDashLogNotes.Y + flcllblLibDashLogNotes.Height + 6",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Size",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "10",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "18",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "PaddingLeft",
                               "Wrap",
                               "Strikethrough",
-                              "Width",
+                              {
+                                "InvariantPropertyName": "Width",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "Parent.TemplateWidth - 72",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Italic",
                               "Visible",
                               "HoverFill",
@@ -35387,7 +34752,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 93,
+                            "PublishOrderIndex": 91,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -35452,8 +34817,8 @@
                               {
                                 "Property": "X",
                                 "Category": "Design",
-                                "InvariantScript": "56",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "48",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "HoverBorderColor",
@@ -35603,7 +34968,7 @@
                                 "Property": "Y",
                                 "Category": "Design",
                                 "InvariantScript": "flcllblLibDashLogCreator.Y + flcllblLibDashLogCreator.Height + 2",
-                                "RuleProviderType": "Unknown"
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "TabIndex",
@@ -35620,14 +34985,14 @@
                               {
                                 "Property": "Size",
                                 "Category": "Design",
-                                "InvariantScript": "10",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "8.5",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Height",
                                 "Category": "Design",
-                                "InvariantScript": "18",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "15",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "PaddingLeft",
@@ -35650,8 +35015,8 @@
                               {
                                 "Property": "Width",
                                 "Category": "Design",
-                                "InvariantScript": "Parent.TemplateWidth - 72",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "Parent.TemplateWidth - 62",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "Italic",
@@ -35714,7 +35079,14 @@
                               "FontWeight",
                               "Text",
                               "AutoHeight",
-                              "X",
+                              {
+                                "InvariantPropertyName": "X",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "56",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "HoverBorderColor",
                               "PressedBorderColor",
                               "Role",
@@ -35751,12 +35123,33 @@
                               "Y",
                               "TabIndex",
                               "FocusedBorderThickness",
-                              "Size",
-                              "Height",
+                              {
+                                "InvariantPropertyName": "Size",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "10",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
+                              {
+                                "InvariantPropertyName": "Height",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "18",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "PaddingLeft",
                               "Wrap",
                               "Strikethrough",
-                              "Width",
+                              {
+                                "InvariantPropertyName": "Width",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "Parent.TemplateWidth - 72",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "Italic",
                               "Visible",
                               "HoverFill",
@@ -35789,7 +35182,7 @@
                               "OverridableProperties": {}
                             },
                             "Index": 0,
-                            "PublishOrderIndex": 94,
+                            "PublishOrderIndex": 92,
                             "VariantName": "",
                             "LayoutName": "",
                             "MetaDataIDKey": "",
@@ -35908,8 +35301,8 @@
                               {
                                 "Property": "Y",
                                 "Category": "Design",
-                                "InvariantScript": "flcllblLibDashLogDate.Y + flcllblLibDashLogDate.Height + 12",
-                                "RuleProviderType": "Unknown"
+                                "InvariantScript": "flcllblLibDashLogDate.Y + flcllblLibDashLogDate.Height + 10",
+                                "RuleProviderType": "User"
                               },
                               {
                                 "Property": "TabIndex",
@@ -35985,7 +35378,14 @@
                               "BorderStyle",
                               "DisabledFill",
                               "FocusedBorderColor",
-                              "Y",
+                              {
+                                "InvariantPropertyName": "Y",
+                                "AutoRuleBindingEnabled": false,
+                                "AutoRuleBindingString": "flcllblLibDashLogDate.Y + flcllblLibDashLogDate.Height + 12",
+                                "NameMapSourceSchema": "?",
+                                "IsLockable": false,
+                                "AFDDataSourceName": ""
+                              },
                               "TabIndex",
                               "FocusedBorderThickness",
                               "Height",
@@ -36018,7 +35418,7 @@
                           "OverridableProperties": {}
                         },
                         "Index": 0,
-                        "PublishOrderIndex": 95,
+                        "PublishOrderIndex": 93,
                         "VariantName": "",
                         "LayoutName": "",
                         "MetaDataIDKey": "",
@@ -36251,14 +35651,14 @@
                           {
                             "Property": "Size",
                             "Category": "Design",
-                            "InvariantScript": "11.2",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "9.52",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "Height",
                             "Category": "Design",
-                            "InvariantScript": "80",
-                            "RuleProviderType": "Unknown"
+                            "InvariantScript": "68",
+                            "RuleProviderType": "User"
                           },
                           {
                             "Property": "PaddingLeft",
@@ -36389,8 +35789,22 @@
                           "Y",
                           "TabIndex",
                           "FocusedBorderThickness",
-                          "Size",
-                          "Height",
+                          {
+                            "InvariantPropertyName": "Size",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "11.2",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
+                          {
+                            "InvariantPropertyName": "Height",
+                            "AutoRuleBindingEnabled": false,
+                            "AutoRuleBindingString": "80",
+                            "NameMapSourceSchema": "?",
+                            "IsLockable": false,
+                            "AFDDataSourceName": ""
+                          },
                           "PaddingLeft",
                           "Wrap",
                           "Strikethrough",
